@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://b0876tlwoagks"]
+
+[ext_resource type="Script" uid="uid://bu4q8qkxice5e" path="res://scenes/ui/menus/inventory_system.gd" id="1_gfm3e"]
+[ext_resource type="PackedScene" uid="uid://dxyl26q6ccf11" path="res://scenes/ui/components/inventory_button.tscn" id="2_8snxo"]
+[ext_resource type="StyleBox" uid="uid://d04psfahgklfx" path="res://resources/ui/normal_stylebox.tres" id="2_26ryu"]
+[ext_resource type="Texture2D" uid="uid://dt8okcy3ef6s7" path="res://assets/critters/worm.png" id="3_8vq1n"]
+[ext_resource type="StyleBox" uid="uid://tcsq604k15sn" path="res://resources/ui/pressed_stylebox.tres" id="3_bq7gn"]
+[ext_resource type="Resource" uid="uid://bvf3jra3t57yw" path="res://resources/items/worm.tres" id="3_tfg5d"]
+[ext_resource type="StyleBox" uid="uid://b4liip3hwxn33" path="res://resources/ui/hover_stylebox.tres" id="4_j13gv"]
+[ext_resource type="Resource" uid="uid://dm6gfqa4i2uwo" path="res://resources/items/beetle.tres" id="5_f4i47"]
+[ext_resource type="Texture2D" uid="uid://5irkgv5h0sfm" path="res://assets/critters/beetle.png" id="5_yq8mt"]
+
+[node name="InventorySystem" type="MarginContainer" unique_id=2038005192 node_paths=PackedStringArray("main_inventory", "hotbar")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_bottom = 10
+script = ExtResource("1_gfm3e")
+main_inventory = NodePath("Main Inventory")
+hotbar = NodePath("Hotbar")
+normal_stylebox = ExtResource("2_26ryu")
+pressed_stylebox = ExtResource("3_bq7gn")
+hover_stylebox = ExtResource("4_j13gv")
+
+[node name="Main Inventory" type="GridContainer" parent="." unique_id=19131589]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+mouse_filter = 2
+columns = 5
+
+[node name="InventoryButton" parent="Main Inventory" unique_id=1038723319 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+icon = ExtResource("3_8vq1n")
+stored_item = ExtResource("3_tfg5d")
+
+[node name="InventoryButton2" parent="Main Inventory" unique_id=1545141048 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+icon = ExtResource("5_yq8mt")
+stored_item = ExtResource("5_f4i47")
+
+[node name="InventoryButton3" parent="Main Inventory" unique_id=1409744724 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="InventoryButton4" parent="Main Inventory" unique_id=413459196 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="InventoryButton5" parent="Main Inventory" unique_id=1387103360 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="InventoryButton6" parent="Main Inventory" unique_id=1135206804 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="InventoryButton7" parent="Main Inventory" unique_id=95747920 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="InventoryButton8" parent="Main Inventory" unique_id=17654511 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="InventoryButton9" parent="Main Inventory" unique_id=599820621 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="InventoryButton10" parent="Main Inventory" unique_id=1985861270 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="InventoryButton11" parent="Main Inventory" unique_id=1794472503 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="InventoryButton12" parent="Main Inventory" unique_id=1980350069 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="InventoryButton13" parent="Main Inventory" unique_id=1767094207 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="InventoryButton14" parent="Main Inventory" unique_id=171234773 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="InventoryButton15" parent="Main Inventory" unique_id=162903600 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+
+[node name="Hotbar" type="HBoxContainer" parent="." unique_id=853595166]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="InventoryButton" parent="Hotbar" unique_id=864363703 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("4_j13gv")
+is_hotkey = true
+hotkey_number = 1
+
+[node name="InventoryButton2" parent="Hotbar" unique_id=2032680120 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+is_hotkey = true
+hotkey_number = 2
+
+[node name="InventoryButton3" parent="Hotbar" unique_id=186833059 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+is_hotkey = true
+hotkey_number = 3
+
+[node name="InventoryButton4" parent="Hotbar" unique_id=1116490878 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+is_hotkey = true
+hotkey_number = 4
+
+[node name="InventoryButton5" parent="Hotbar" unique_id=578622446 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+is_hotkey = true
+hotkey_number = 5
+
+[node name="InventoryButton6" parent="Hotbar" unique_id=1288871517 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+is_hotkey = true
+hotkey_number = 6
+
+[node name="InventoryButton7" parent="Hotbar" unique_id=1061915924 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+is_hotkey = true
+hotkey_number = 7
+
+[node name="InventoryButton8" parent="Hotbar" unique_id=716416081 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+is_hotkey = true
+hotkey_number = 8
+
+[node name="InventoryButton9" parent="Hotbar" unique_id=2080568607 instance=ExtResource("2_8snxo")]
+layout_mode = 2
+is_hotkey = true
+hotkey_number = 9

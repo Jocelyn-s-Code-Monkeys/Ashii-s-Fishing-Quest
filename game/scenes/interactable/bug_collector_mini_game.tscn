@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://crisams4xiht3"]
+
+[ext_resource type="Script" uid="uid://cs0evbuhj8imr" path="res://scenes/interactable/bug_rock_minigame.gd" id="1_rd6ps"]
+[ext_resource type="Resource" uid="uid://bmye80qngc3ob" path="res://assets/LUT/bug_under_large_rock.tres" id="2_y6pv2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v0pmb"]
+size = Vector3(1.1730499, 1.1357117, 2.6382275)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0j6la"]
+albedo_color = Color(0.57847553, 0.70887434, 0.73281854, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ttlch"]
+material = SubResource("StandardMaterial3D_0j6la")
+size = Vector3(1.1513672, 1, 2.6601563)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y6pv2"]
+size = Vector3(1.1484985, 1, 2.6624756)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y6pv2"]
+albedo_color = Color(0.44535476, 0.27997947, 0.120567255, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rd6ps"]
+size = Vector3(1.0224648, 2.167614, 2.6664085)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_y6pv2"]
+properties/0/path = NodePath("Pivot:rotation")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:position")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[node name="BugCollectorMiniGame" type="StaticBody3D" unique_id=1401098916 node_paths=PackedStringArray("pivot", "minigame_camera", "bug_spawn_area", "bug_spawn_area_area")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_rd6ps")
+pivot = NodePath("Pivot")
+minigame_camera = NodePath("Camera3D")
+bug_spawn_area = NodePath("SoilFullOfBugs/BugArea/BugSpawnArea")
+bug_spawn_area_area = NodePath("SoilFullOfBugs/BugArea")
+num_bug_range = 35
+LUT_bugs = ExtResource("2_y6pv2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=926414751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007286072, 0.65663147, -0.006398201)
+shape = SubResource("BoxShape3D_v0pmb")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=2053135690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53393984, 0.07520495, -0.0051655173)
+
+[node name="BigOleRock" type="MeshInstance3D" parent="Pivot" unique_id=1281197676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53844595, 0.5130861, 0)
+mesh = SubResource("BoxMesh_ttlch")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Pivot/BigOleRock" unique_id=1785733279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53844595, -0.5130861, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/BigOleRock/StaticBody3D" unique_id=1885695962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54732656, 0.5130861, -0.006164551)
+shape = SubResource("BoxShape3D_y6pv2")
+
+[node name="SoilFullOfBugs" type="MeshInstance3D" parent="." unique_id=327413005]
+transform = Transform3D(1, 0, 0, 0, 0.13484871, 0, 0, 0, 1, 0.004506111, 0.0035650134, -0.0051655173)
+mesh = SubResource("BoxMesh_ttlch")
+surface_material_override/0 = SubResource("StandardMaterial3D_y6pv2")
+
+[node name="BugArea" type="Area3D" parent="SoilFullOfBugs" unique_id=2088869770 groups=["SensorArea"]]
+
+[node name="BugSpawnArea" type="CollisionShape3D" parent="SoilFullOfBugs/BugArea" unique_id=1237388789]
+transform = Transform3D(0.99999714, 0.0012449824, -0.0020505495, -0.001229542, 0.9999709, 0.0075139846, 0.002059845, -0.0075114407, 0.99996966, 0.083677, 1.0599796, 0.00043016905)
+shape = SubResource("BoxShape3D_rd6ps")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=979251143]
+transform = Transform3D(0.0034863092, -0.2112215, 0.977432, -0.0065452997, 0.97741216, 0.21124057, -0.9999725, -0.0071340348, 0.002025053, 1.5554409, 0.9541302, 0)
+current = true
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=191890539]
+replication_config = SubResource("SceneReplicationConfig_y6pv2")

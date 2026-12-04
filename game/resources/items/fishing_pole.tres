@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cfjaugs11d535"]
+
+[ext_resource type="Texture2D" uid="uid://dbf5henrnhatk" path="res://assets/models/creatures/worm_worm.png" id="1_14t2j"]
+[ext_resource type="Script" uid="uid://4tlhr6pdyntd" path="res://scripts/equipment/item.gd" id="2_1sqme"]
+
+[resource]
+script = ExtResource("2_1sqme")
+name = "Fishing Pole"
+id = 4
+icon = ExtResource("1_14t2j")
+count = 1
+max_count = 1
+equipment_type = 2
+unsellable = true
+item_scene_path = "res://scenes/fishing_pole/fishing_pole.tscn"
+metadata/_custom_type_script = "uid://4tlhr6pdyntd"

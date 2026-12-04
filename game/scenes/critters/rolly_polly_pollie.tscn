@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cdd7mrpel513p"]
+
+[ext_resource type="Script" uid="uid://bsggp4b41evhh" path="res://scenes/critters/scatter_bait.gd" id="1_uclde"]
+[ext_resource type="Resource" uid="uid://c1y0r0cm7rcek" path="res://resources/items/rolly_polly.tres" id="2_7jnt6"]
+[ext_resource type="Curve" uid="uid://bd72jv7846yqo" path="res://scenes/critters/eolly_polly_ollie_speed_distribution.tres" id="2_xo38u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bsqsq"]
+albedo_color = Color(0.43137255, 0.35686275, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pmgh3"]
+material = SubResource("StandardMaterial3D_bsqsq")
+size = Vector3(1, 1, 0.43273926)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pmgh3"]
+size = Vector3(0.2775879, 0.32019043, 0.54524803)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_xo38u"]
+properties/0/path = NodePath(".:max_speed")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:flee_direction")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:position")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:rotation")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:visible")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+
+[node name="RollyPollyPollie" type="RigidBody3D" unique_id=1345065799]
+collision_layer = 12
+collision_mask = 3
+script = ExtResource("1_uclde")
+item_resource = ExtResource("2_7jnt6")
+speed_curve = ExtResource("2_xo38u")
+max_speed = 2.0
+
+[node name="Scale" type="Node3D" parent="." unique_id=1262690544]
+transform = Transform3D(-0.2, 0, -1.7484556e-08, 0, 0.2, 0, 1.7484556e-08, 0, -0.2, 0, 0, 0.04321207)
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Scale" unique_id=58257244]
+transform = Transform3D(0.5785548, 0, 0, 0, 0.3627516, 0, 0, 0, 1.1066122, 0, -0.061203424, 0.9391117)
+mesh = SubResource("BoxMesh_pmgh3")
+
+[node name="MeshInstance3D19" type="MeshInstance3D" parent="Scale" unique_id=1730045306]
+transform = Transform3D(0.1311414, 0, 0, 0, 0.17870533, 0, 0, 0, 0.2858105, -0.26460502, 0.09286887, 1.0436966)
+mesh = SubResource("BoxMesh_pmgh3")
+
+[node name="MeshInstance3D20" type="MeshInstance3D" parent="Scale" unique_id=590787652]
+transform = Transform3D(0.1311414, 0, 0, 0, 0.17870533, 0, 0, 0, 0.2858105, 0.259393, 0.09286887, 1.0436966)
+mesh = SubResource("BoxMesh_pmgh3")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="Scale" unique_id=484964331]
+transform = Transform3D(0.12016095, -0.01486258, 0.26780823, 0, 0.12984335, 0.3279707, -0.038583662, -0.046286475, 0.83403414, 0.18409932, -0.061203424, 1.2913177)
+mesh = SubResource("BoxMesh_pmgh3")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="Scale" unique_id=830272036]
+transform = Transform3D(0.12057254, 0.014359459, -0.25874257, 8.9526886e-10, 0.12984334, 0.32797068, 0.03727755, -0.04644502, 0.8368909, -0.16283995, -0.061203424, 1.2913177)
+mesh = SubResource("BoxMesh_pmgh3")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Scale" unique_id=208620872]
+transform = Transform3D(0.4172426, 0, 0, 0, 0.54194206, 0, 0, 0, 4.6252055, 0.0031087399, -0.020041436, 0.0785594)
+mesh = SubResource("BoxMesh_pmgh3")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Scale" unique_id=1919762924]
+transform = Transform3D(0.75186074, 0, 0, 0, 0.60115945, 0, 0, 0, 0.89515656, -2.384186e-07, 0.046103306, 0.6690759)
+mesh = SubResource("BoxMesh_pmgh3")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Scale" unique_id=14386931]
+transform = Transform3D(0.87735504, 0, 0, 0, 0.716159, 0, 0, 0, 0.8187723, 0, 0.06995767, 0.2555944)
+mesh = SubResource("BoxMesh_pmgh3")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Scale" unique_id=621332175]
+transform = Transform3D(0.8728795, 0, 0, 0, 0.76358163, 0, 0, 0, 0.79920995, 0, 0.11724639, -0.14286652)
+mesh = SubResource("BoxMesh_pmgh3")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Scale" unique_id=1513187819]
+transform = Transform3D(0.72231287, 0, 0, 0, 0.6706685, 0, 0, 0, 0.6625798, 0, 0.06907183, -0.49996608)
+mesh = SubResource("BoxMesh_pmgh3")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Scale" unique_id=1746253646]
+transform = Transform3D(0.5208066, 0, 0, 0, 0.54397047, 0, 0, 0, 0.56704265, 0, 0.046103306, -0.82328373)
+mesh = SubResource("BoxMesh_pmgh3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1654240881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0032958984, 0.02154541, -0.013666019)
+shape = SubResource("BoxShape3D_pmgh3")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2115130317]
+replication_config = SubResource("SceneReplicationConfig_xo38u")

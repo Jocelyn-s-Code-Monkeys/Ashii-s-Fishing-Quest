@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://byujyoyd72yde"]
+
+[ext_resource type="Script" uid="uid://dd1g6qwig8j0" path="res://scripts/steam_lobby_stuff/lobby_manager.gd" id="1_n111s"]
+[ext_resource type="PackedScene" uid="uid://cwk7awyll3irq" path="res://scenes/steam_lobby_stuff/lobby_host_generation.tscn" id="3_75lsc"]
+[ext_resource type="PackedScene" uid="uid://bjbwywy424ihg" path="res://scenes/player/player_sync.tscn" id="3_dqjaf"]
+[ext_resource type="PackedScene" uid="uid://dijfr0d4tmgks" path="res://scenes/steam_lobby_stuff/lobby_search_screen.tscn" id="4_jxa7w"]
+
+[node name="LobbyManager" type="Control" unique_id=1925178178 node_paths=PackedStringArray("singleplayer_button", "host_button", "join_button", "exit_button", "starting_screen_ui", "audio_player")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n111s")
+singleplayer_button = NodePath("Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/SinglePlayerButton")
+host_button = NodePath("Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/HostLobbyButton")
+join_button = NodePath("Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/JoinLobbyButton")
+exit_button = NodePath("Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/ExitButton")
+starting_screen_ui = NodePath("Control")
+player_scene = ExtResource("3_dqjaf")
+audio_player = NodePath("SFX")
+
+[node name="Control" type="Control" parent="." unique_id=63993782]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LobbySearchScreen" parent="Control" unique_id=1045965735 instance=ExtResource("4_jxa7w")]
+visible = false
+
+[node name="LobbyHostGeneration" parent="Control" unique_id=1530206536 instance=ExtResource("3_75lsc")]
+visible = false
+
+[node name="AllowAnchorsBcGodotSucks" type="Control" parent="Control" unique_id=2131081682]
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="VBox" type="VBoxContainer" parent="Control/AllowAnchorsBcGodotSucks" unique_id=941088258]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -575.5
+offset_top = -650.0
+offset_right = 575.5
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="GameNameGoesHere" type="Label" parent="Control/AllowAnchorsBcGodotSucks/VBox" unique_id=1695087323]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55536216, 0.9971718, 0.84694344, 1)
+theme_override_font_sizes/font_size = 50
+text = "Ashii's Fishing Quest ™"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Control/AllowAnchorsBcGodotSucks/VBox" unique_id=1515227367]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="SpacerButBigger!" type="Control" parent="Control/AllowAnchorsBcGodotSucks/VBox" unique_id=1316189979]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="HBoxOptions" type="HBoxContainer" parent="Control/AllowAnchorsBcGodotSucks/VBox" unique_id=179152145]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="SinglePlayerButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions" unique_id=1307697209]
+layout_mode = 2
+text = "Single Player"
+
+[node name="HostLobbyButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions" unique_id=300629117]
+layout_mode = 2
+text = "Host Lobby"
+
+[node name="JoinLobbyButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions" unique_id=1094474101]
+layout_mode = 2
+text = "Join Lobby"
+
+[node name="ExitButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions" unique_id=1172290688]
+layout_mode = 2
+text = "Exit"
+
+[node name="SFX" type="AudioStreamPlayer" parent="." unique_id=1157995392]
+volume_db = -8.0

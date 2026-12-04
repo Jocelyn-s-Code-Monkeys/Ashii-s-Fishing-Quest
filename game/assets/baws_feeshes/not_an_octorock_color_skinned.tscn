@@ -1,0 +1,420 @@
+[gd_scene format=3 uid="uid://dn83xbdka81vs"]
+
+[ext_resource type="PackedScene" uid="uid://b5ehl7w8m1jf2" path="res://assets/baws_feeshes/not_an_octorock_color_skinned.glb" id="1_e3vjo"]
+[ext_resource type="Script" uid="uid://b6e2u6qe6entf" path="res://assets/baws_feeshes/octorock_behavior.gd" id="2_g2aj1"]
+[ext_resource type="BlackboardPlan" uid="uid://bolg6nunmhp4w" path="res://assets/baws_feeshes/octorock_behavior_data.tres" id="3_1h85i"]
+[ext_resource type="Script" uid="uid://ctcfnyla0bqhp" path="res://assets/baws_feeshes/spin_attack.gd" id="3_2ri2w"]
+[ext_resource type="Script" uid="uid://ckdpoustfnor1" path="res://assets/baws_feeshes/chase_down_your_prey.gd" id="5_16ebe"]
+[ext_resource type="Script" uid="uid://cejrogfda2a1l" path="res://assets/baws_feeshes/vaccuum.gd" id="5_flawj"]
+[ext_resource type="Script" uid="uid://b4v32tjay3ucu" path="res://assets/baws_feeshes/chase_and_shoot_prey.gd" id="7_teyar"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2ri2w"]
+size = Vector3(2.9556465, 3.333496, 3.156128)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1h85i"]
+size = Vector3(2.5341797, 1.5391846, 0.7890625)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_flawj"]
+size = Vector3(0.3786621, 0.61761475, 0.8251953)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16ebe"]
+size = Vector3(0.38659668, 0.74902344, 0.79901123)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_teyar"]
+size = Vector3(1, 1.1456299, 1.1884766)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hltho"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2cptm"]
+size = Vector3(1, 1.1176758, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oix60"]
+size = Vector3(1.2050781, 1.3271484, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3oq2a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mahgi"]
+size = Vector3(1, 1.2510986, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pxo4n"]
+size = Vector3(1.0837402, 1, 1.1992188)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ra2c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8qi85"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ey0dg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g0lb2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uh5bj"]
+size = Vector3(1, 1.2978516, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rr127"]
+size = Vector3(0.9293213, 2.6606445, 1.3540039)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5uodg"]
+size = Vector3(1.1723633, 2.5567627, 1.2510376)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mjwhl"]
+size = Vector3(1.350708, 2.6387634, 1.1134033)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dhgsw"]
+size = Vector3(1, 2.555603, 1.4483032)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_72m37"]
+size = Vector3(5.134094, 3.780487, 1.9616699)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_teyar"]
+radius = 80.0
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_flawj"]
+var/player_locations/name = &"player_locations"
+var/player_locations/type = 36
+var/player_locations/value = PackedVector3Array()
+var/player_locations/hint = 0
+var/player_locations/hint_string = "player locations"
+var/current_victim/name = &"current_victim"
+var/current_victim/type = 2
+var/current_victim/value = 0
+var/current_victim/hint = 0
+var/current_victim/hint_string = "current player index"
+var/player_peer_ids/name = &"player_peer_ids"
+var/player_peer_ids/type = 30
+var/player_peer_ids/value = PackedInt32Array()
+var/player_peer_ids/hint = 0
+var/player_peer_ids/hint_string = "player peer ids (steam)"
+var/stun_locked/name = &"stun_locked"
+var/stun_locked/type = 3
+var/stun_locked/value = 0.0
+var/stun_locked/hint = 0
+var/stun_locked/hint_string = "when a player hits the soft squishy legs stun lock him for X time with a cooldown"
+var/reload_timer/name = &"reload_timer"
+var/reload_timer/type = 3
+var/reload_timer/value = 0.0
+var/reload_timer/hint = 0
+var/reload_timer/hint_string = "time b/w main attack (gun)"
+var/stun_cooldown/name = &"stun_cooldown"
+var/stun_cooldown/type = 3
+var/stun_cooldown/value = 0.0
+var/stun_cooldown/hint = 0
+var/stun_cooldown/hint_string = "time b/w stuns"
+var/current_hp/name = &"current_hp"
+var/current_hp/type = 3
+var/current_hp/value = 0.0
+var/current_hp/hint = 0
+var/current_hp/hint_string = "health"
+
+[node name="not_an_octorock_color_skinned" unique_id=220396493 node_paths=PackedStringArray("root_hsm", "spin_attack_state", "out_of_ammo", "get_in_range_of_target", "vaccum_in_ammo", "shoot_your_shot", "hurt_boxes", "hit_boxes", "sucking_boxes", "mesh", "spin_timmer", "swallow_cam", "swallow_anchor", "fire_direction", "aggro_area") instance=ExtResource("1_e3vjo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+script = ExtResource("2_g2aj1")
+root_hsm = NodePath("Root")
+spin_attack_state = NodePath("Root/spin - get players away they hort me")
+out_of_ammo = NodePath("Root/out of ammo")
+get_in_range_of_target = NodePath("Root/out of ammo/get valid target into suck range")
+vaccum_in_ammo = NodePath("Root/out of ammo/turn on da vacccum while target in range")
+shoot_your_shot = NodePath("Root/shoot at new target player or other rigid body in range")
+hurt_boxes = [NodePath("Armature/Skeleton3D/HitBoxes/ArmoredKneeRightFront/KneeRightFront"), NodePath("Armature/Skeleton3D/HitBoxes/ArmoredKneeLeftFront/KneeLeftFront"), NodePath("Armature/Skeleton3D/HitBoxes/ArmoredKneeRightBack/KneeRightBack"), NodePath("Armature/Skeleton3D/HitBoxes/ArmoredKneeLeftBack/KneeLeftBack"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg6/RightLeg6"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg5/RightLeg5"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg4/RightLeg4"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg3/RightLeg3"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg2/RightLeg2"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg/RightLeg1"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart6/LeftLeg6"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart5/LeftLeg5"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart4/LeftLeg4"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart3/LeftLeg3"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart2/LeftLeg2"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart1/LeftLeg1"), NodePath("Armature/Skeleton3D/HurtBoxes/HipBoneAttachment/EyesHurtBox"), NodePath("Armature/Skeleton3D/HurtBoxes/HipBoneAttachment/MainBodyHurtBox")]
+hit_boxes = [NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart1/LeftLeg1"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart2/LeftLeg2"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart3/LeftLeg3"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart4/LeftLeg4"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart5/LeftLeg5"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart6/LeftLeg6"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg/RightLeg1"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart2/LeftLeg2"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart3/LeftLeg3"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart4/LeftLeg4"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart5/LeftLeg5"), NodePath("Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart6/LeftLeg6"), NodePath("Armature/Skeleton3D/HitBoxes/ArmoredKneeLeftBack/KneeLeftBack"), NodePath("Armature/Skeleton3D/HitBoxes/ArmoredKneeRightBack/KneeRightBack"), NodePath("Armature/Skeleton3D/HitBoxes/ArmoredKneeLeftFront/KneeLeftFront"), NodePath("Armature/Skeleton3D/HitBoxes/ArmoredKneeRightFront/KneeRightFront")]
+sucking_boxes = [NodePath("Armature/Skeleton3D/SuckingUpStuffArea/SuckageHappensHere")]
+mesh = NodePath("Armature/Skeleton3D/Octorock")
+spin_timmer = NodePath("SpinAttackTimer")
+swallow_cam = NodePath("Armature/Skeleton3D/RootBone/SwallowCam")
+swallow_anchor = NodePath("Armature/Skeleton3D/SuckingUpStuffArea")
+fire_direction = NodePath("Armature/Skeleton3D/SuckingUpStuffArea/FireDirection")
+aggro_area = NodePath("Armature/Skeleton3D/RootBone/AggroRange")
+
+[node name="SpinAttackTimer" type="Timer" parent="." index="0" unique_id=1522223699]
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1052346615) index="0" unique_id=1518576451]
+bones/11/rotation = Quaternion(0.14834835, 0.5066752, 0.7546047, -0.38967258)
+bones/12/rotation = Quaternion(0.6691627, 0.5243244, -0.1915918, -0.4905077)
+bones/14/scale = Vector3(1, 1, 1)
+bones/28/rotation = Quaternion(0.023115994, 0.19055308, 0.1894249, 0.96295035)
+
+[node name="HurtBoxes" type="Node3D" parent="Armature/Skeleton3D" index="1" unique_id=1367485740]
+
+[node name="HipBoneAttachment" type="BoneAttachment3D" parent="Armature/Skeleton3D/HurtBoxes" index="0" unique_id=1230524045]
+bone_name = "Hip"
+bone_idx = 1
+use_external_skeleton = true
+external_skeleton = NodePath("../..")
+
+[node name="MainBodyHurtBox" type="Area3D" parent="Armature/Skeleton3D/HurtBoxes/HipBoneAttachment" index="0" unique_id=1318018331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1771142, -0.5790951, -1.3552643)
+
+[node name="Body" type="CollisionShape3D" parent="Armature/Skeleton3D/HurtBoxes/HipBoneAttachment/MainBodyHurtBox" index="0" unique_id=1139007401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9187335, 1.3285694, 1.2924984)
+shape = SubResource("BoxShape3D_2ri2w")
+
+[node name="LeftExhaust" type="CollisionShape3D" parent="Armature/Skeleton3D/HurtBoxes/HipBoneAttachment/MainBodyHurtBox" index="1" unique_id=1688536922]
+transform = Transform3D(0.9376993, 0, -0.34744784, 0, 1, 0, 0.34744784, 0, 0.9376993, -0.52864814, 0.9150624, 0.6288566)
+shape = SubResource("BoxShape3D_1h85i")
+
+[node name="RightExhaust" type="CollisionShape3D" parent="Armature/Skeleton3D/HurtBoxes/HipBoneAttachment/MainBodyHurtBox" index="2" unique_id=782568060]
+transform = Transform3D(0.9582013, -0.0053820526, 0.28604412, 0.0049352343, 0.99998534, 0.0022829531, -0.28605223, -0.0007758392, 0.9582138, -0.52939844, 0.8809359, 2.0656395)
+shape = SubResource("BoxShape3D_1h85i")
+
+[node name="EyesHurtBox" type="Area3D" parent="Armature/Skeleton3D/HurtBoxes/HipBoneAttachment" index="1" unique_id=1736732452]
+
+[node name="LeftEye" type="CollisionShape3D" parent="Armature/Skeleton3D/HurtBoxes/HipBoneAttachment/EyesHurtBox" index="0" unique_id=332176580]
+transform = Transform3D(0.93118966, 0, 0.36453506, 0, 1, 0, -0.36453506, 0, 0.93118966, 1.2757331, 1.7550616, -0.8488658)
+shape = SubResource("BoxShape3D_flawj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HurtBoxes/HipBoneAttachment/EyesHurtBox" index="1" unique_id=826351774]
+transform = Transform3D(0.93233407, 0, -0.36159807, 0, 1, 0, 0.36159807, 0, 0.93233407, 1.3034049, 1.7473116, 0.82258147)
+shape = SubResource("BoxShape3D_16ebe")
+
+[node name="HitAndHurtBoxes" type="Node3D" parent="Armature/Skeleton3D" index="2" unique_id=219267796]
+
+[node name="LeftSquishyLeg" type="Node3D" parent="Armature/Skeleton3D/HitAndHurtBoxes" index="0" unique_id=946370984]
+
+[node name="LeftSquishyLegPart1" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg" index="0" unique_id=1414176692]
+bone_name = "Arm1.L"
+bone_idx = 16
+use_external_skeleton = true
+external_skeleton = NodePath("../../..")
+
+[node name="LeftLeg1" type="Area3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart1" index="0" unique_id=657826297]
+transform = Transform3D(1, 3.7252903e-09, -5.5879354e-09, 2.7939677e-09, 1, -2.9802322e-08, 1.6763806e-08, 2.9802322e-08, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart1/LeftLeg1" index="0" unique_id=1629570968]
+transform = Transform3D(0.99759376, 0.021384753, -0.06603125, -0.036907695, 0.9691434, -0.24373494, 0.05878118, 0.24558485, 0.9675953, 0.0077803135, 0.093536854, -0.07330203)
+shape = SubResource("BoxShape3D_teyar")
+
+[node name="LeftSquishyLegPart2" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg" index="1" unique_id=1528463432]
+bone_name = "Arm2.L"
+bone_idx = 17
+use_external_skeleton = true
+external_skeleton = NodePath("../../..")
+
+[node name="LeftLeg2" type="Area3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart2" index="0" unique_id=132738884]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart2/LeftLeg2" index="0" unique_id=2043614796]
+transform = Transform3D(1.0000001, -4.8428774e-08, 0, -7.450581e-09, 1, -2.9802322e-08, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_hltho")
+
+[node name="LeftSquishyLegPart3" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg" index="2" unique_id=551399109]
+bone_name = "Arm2.L"
+bone_idx = 17
+use_external_skeleton = true
+external_skeleton = NodePath("../../..")
+
+[node name="LeftLeg3" type="Area3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart3" index="0" unique_id=257286096]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart3/LeftLeg3" index="0" unique_id=488653402]
+transform = Transform3D(1.0000006, -3.46452e-07, -7.450581e-09, 3.5390258e-07, 1, -8.940697e-08, 2.9802322e-08, -2.9802322e-08, 1, 0, 0.05883789, 0)
+shape = SubResource("BoxShape3D_2cptm")
+
+[node name="LeftSquishyLegPart4" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg" index="3" unique_id=760715669]
+bone_name = "Arm4.L"
+bone_idx = 19
+use_external_skeleton = true
+external_skeleton = NodePath("../../..")
+
+[node name="LeftLeg4" type="Area3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart4" index="0" unique_id=1659973042]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart4/LeftLeg4" index="0" unique_id=1805653453]
+transform = Transform3D(1, -2.4400651e-07, 2.6077032e-08, 0, 0.99999976, 1.4901161e-07, -3.7252903e-09, 4.172325e-07, 1, -0.102540016, -0.16357422, 2.3841858e-07)
+shape = SubResource("BoxShape3D_oix60")
+
+[node name="LeftSquishyLegPart5" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg" index="4" unique_id=1703201428]
+bone_name = "Arm5.L"
+bone_idx = 20
+use_external_skeleton = true
+external_skeleton = NodePath("../../..")
+
+[node name="LeftLeg5" type="Area3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart5" index="0" unique_id=1872755459]
+transform = Transform3D(1.0000001, -9.313226e-09, -1.8626451e-09, -3.7252903e-09, 0.9999999, 2.9802322e-08, -3.7252903e-09, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart5/LeftLeg5" index="0" unique_id=1819371741]
+transform = Transform3D(0.9999999, 1.3038516e-08, -1.4901161e-08, 9.313226e-10, 1.0000002, -5.9604645e-08, -3.7252903e-09, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_3oq2a")
+
+[node name="LeftSquishyLegPart6" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg" index="5" unique_id=1706637508]
+bone_name = "Arm6.L"
+bone_idx = 21
+use_external_skeleton = true
+external_skeleton = NodePath("../../..")
+
+[node name="LeftLeg6" type="Area3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart6" index="0" unique_id=1913130339]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart6/LeftLeg6" index="0" unique_id=2048450135]
+transform = Transform3D(0.9999882, -0.004621364, -0.0013523996, 0.004626304, 0.9999825, 0.003674388, 0.0013344884, -0.003679067, 0.9999924, -0.00057935715, 0.12554741, -0.000461936)
+shape = SubResource("BoxShape3D_mahgi")
+
+[node name="RightSquishyLeg" type="Node3D" parent="Armature/Skeleton3D/HitAndHurtBoxes" index="1" unique_id=1012410690]
+
+[node name="RightSquishyLeg" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg" index="0" unique_id=350005360]
+bone_name = "Arm1.R"
+bone_idx = 23
+use_external_skeleton = true
+external_skeleton = NodePath("../../..")
+
+[node name="RightLeg1" type="Area3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg" index="0" unique_id=515855744]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg/RightLeg1" index="0" unique_id=588332400]
+transform = Transform3D(1, 5.355105e-07, -3.1664968e-08, -2.7008355e-08, 0.9999998, 2.9802322e-08, -1.937151e-07, 4.172325e-07, 1.0000001, 0.041870117, -5.9604645e-08, 0.099609315)
+shape = SubResource("BoxShape3D_pxo4n")
+
+[node name="RightSquishyLeg2" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg" index="1" unique_id=555231751]
+bone_name = "Arm2.R"
+bone_idx = 24
+use_external_skeleton = true
+external_skeleton = NodePath("../../..")
+
+[node name="RightLeg2" type="Area3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg2" index="0" unique_id=523232669]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg2/RightLeg2" index="0" unique_id=999543135]
+shape = SubResource("BoxShape3D_7ra2c")
+
+[node name="RightSquishyLeg3" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg" index="2" unique_id=987732963]
+bone_name = "Arm3.R"
+bone_idx = 25
+use_external_skeleton = true
+external_skeleton = NodePath("../../..")
+
+[node name="RightLeg3" type="Area3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg3" index="0" unique_id=1254462883]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg3/RightLeg3" index="0" unique_id=824325548]
+shape = SubResource("BoxShape3D_8qi85")
+
+[node name="RightSquishyLeg4" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg" index="3" unique_id=201202477]
+bone_name = "Arm4.R"
+bone_idx = 26
+use_external_skeleton = true
+external_skeleton = NodePath("../../..")
+
+[node name="RightLeg4" type="Area3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg4" index="0" unique_id=1191438373]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg4/RightLeg4" index="0" unique_id=615308920]
+shape = SubResource("BoxShape3D_ey0dg")
+
+[node name="RightSquishyLeg5" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg" index="4" unique_id=1776801742]
+bone_name = "Arm5.R"
+bone_idx = 27
+use_external_skeleton = true
+external_skeleton = NodePath("../../..")
+
+[node name="RightLeg5" type="Area3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg5" index="0" unique_id=261379394]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg5/RightLeg5" index="0" unique_id=602590619]
+transform = Transform3D(1, -4.656613e-09, -9.872019e-08, -4.656613e-09, 1.0000002, 1.1920929e-07, 1.8626451e-09, -2.9802322e-08, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_g0lb2")
+
+[node name="RightSquishyLeg6" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg" index="5" unique_id=1474729378]
+bone_name = "Arm6.R"
+bone_idx = 28
+use_external_skeleton = true
+external_skeleton = NodePath("../../..")
+
+[node name="RightLeg6" type="Area3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg6" index="0" unique_id=271170723]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg6/RightLeg6" index="0" unique_id=1619845144]
+transform = Transform3D(1, -2.9802322e-08, 5.5134296e-07, -7.450581e-09, 1, 9.834766e-07, 7.450581e-09, 0, 0.999999, 4.7683716e-07, 0.14892483, -2.3841858e-07)
+shape = SubResource("BoxShape3D_uh5bj")
+
+[node name="HitBoxes" type="Node3D" parent="Armature/Skeleton3D" index="3" unique_id=1168783380]
+
+[node name="ArmoredKneeLeftBack" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitBoxes" index="0" unique_id=1322247346]
+bone_name = "Knee.L.B"
+bone_idx = 3
+use_external_skeleton = true
+external_skeleton = NodePath("../..")
+
+[node name="KneeLeftBack" type="Area3D" parent="Armature/Skeleton3D/HitBoxes/ArmoredKneeLeftBack" index="0" unique_id=661713608]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitBoxes/ArmoredKneeLeftBack/KneeLeftBack" index="0" unique_id=967527024]
+transform = Transform3D(0.9565646, -0.009396628, 0.29142138, 0.022041932, 0.9989646, -0.040128037, -0.29074097, 0.044806138, 0.95576304, -0.29697573, 0.81073, 0.009110451)
+shape = SubResource("BoxShape3D_rr127")
+
+[node name="ArmoredKneeRightBack" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitBoxes" index="1" unique_id=1641880810]
+bone_name = "Knee.R.B"
+bone_idx = 9
+use_external_skeleton = true
+external_skeleton = NodePath("../..")
+
+[node name="KneeRightBack" type="Area3D" parent="Armature/Skeleton3D/HitBoxes/ArmoredKneeRightBack" index="0" unique_id=2017043576]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitBoxes/ArmoredKneeRightBack/KneeRightBack" index="0" unique_id=1979175811]
+transform = Transform3D(0.80660397, 0.17655252, 0.56410944, -0.17370695, 0.983012, -0.059279963, -0.5649919, -0.05017431, 0.8235704, 0.19239414, 0.7517183, -0.10898441)
+shape = SubResource("BoxShape3D_5uodg")
+
+[node name="ArmoredKneeLeftFront" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitBoxes" index="2" unique_id=1685501101]
+bone_name = "Knee.L.F"
+bone_idx = 6
+use_external_skeleton = true
+external_skeleton = NodePath("../..")
+
+[node name="KneeLeftFront" type="Area3D" parent="Armature/Skeleton3D/HitBoxes/ArmoredKneeLeftFront" index="0" unique_id=716904751]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitBoxes/ArmoredKneeLeftFront/KneeLeftFront" index="0" unique_id=1683030101]
+transform = Transform3D(1.0000005, -1.1175871e-08, 0, -2.2351742e-08, 1.0000011, -1.8626451e-09, -1.7881393e-07, 6.891787e-08, 1, 0.02105701, 0.7001816, 0.056701303)
+shape = SubResource("BoxShape3D_mjwhl")
+
+[node name="ArmoredKneeRightFront" type="BoneAttachment3D" parent="Armature/Skeleton3D/HitBoxes" index="3" unique_id=814701843]
+bone_name = "Knee.R.F"
+bone_idx = 12
+use_external_skeleton = true
+external_skeleton = NodePath("../..")
+
+[node name="KneeRightFront" type="Area3D" parent="Armature/Skeleton3D/HitBoxes/ArmoredKneeRightFront" index="0" unique_id=65768154]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/HitBoxes/ArmoredKneeRightFront/KneeRightFront" index="0" unique_id=489613567]
+transform = Transform3D(0.7073821, 0.05670497, -0.70455337, -0.07886426, 0.99688756, 0.0010515116, 0.7024181, 0.05481974, 0.7096506, 0.050691843, 0.716897, 0.029439688)
+shape = SubResource("BoxShape3D_dhgsw")
+
+[node name="SuckingUpStuffArea" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="4" unique_id=435574055]
+bone_name = "MouthHole"
+bone_idx = 14
+
+[node name="SuckageHappensHere" type="Area3D" parent="Armature/Skeleton3D/SuckingUpStuffArea" index="0" unique_id=1217891389]
+transform = Transform3D(0.31164128, -0.95019984, -1.8621795e-05, 0.95009786, 0.31160745, 0.0146528315, -0.013917316, -0.0045841187, 0.9998926, 2.196603, -0.7203515, 0.010597234)
+
+[node name="Middle" type="CollisionShape3D" parent="Armature/Skeleton3D/SuckingUpStuffArea/SuckageHappensHere" index="0" unique_id=1246051497]
+transform = Transform3D(1, -1.469017e-26, 0, 4.336809e-19, 1, 0, 0, 0, 1, 3.8482773, 1.7797357, -0.0008544641)
+shape = SubResource("BoxShape3D_72m37")
+
+[node name="Right" type="CollisionShape3D" parent="Armature/Skeleton3D/SuckingUpStuffArea/SuckageHappensHere" index="1" unique_id=1908022913]
+transform = Transform3D(0.9219347, -3.1419205e-09, -0.3873453, -2.7811775e-09, 1, -1.473101e-08, 0.38734537, 1.46583075e-08, 0.92193484, 3.6665943, 1.7797357, 0.8873712)
+shape = SubResource("BoxShape3D_72m37")
+
+[node name="Left" type="CollisionShape3D" parent="Armature/Skeleton3D/SuckingUpStuffArea/SuckageHappensHere" index="2" unique_id=409701503]
+transform = Transform3D(0.9201608, -2.8465195e-09, 0.39154068, -3.2111809e-09, 1, 1.4816636e-08, -0.39154083, -1.4890995e-08, 0.920161, 3.6060345, 1.7797357, -0.969827)
+shape = SubResource("BoxShape3D_72m37")
+
+[node name="FireDirection" type="Node3D" parent="Armature/Skeleton3D/SuckingUpStuffArea" index="1" unique_id=1395049287]
+transform = Transform3D(0.99999994, 1.4901161e-07, -2.7939677e-09, 1.7881393e-07, 1, 0, 0, 3.7252903e-09, 1, 0.6500491, 5.590086, -0.39155486)
+
+[node name="RootBone" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="5" unique_id=1277351200]
+bone_name = "Root"
+bone_idx = 0
+
+[node name="SwallowCam" type="Camera3D" parent="Armature/Skeleton3D/RootBone" index="0" unique_id=784076307]
+transform = Transform3D(-4.371138e-08, 0.10036534, -0.99495065, 3.5527137e-15, 0.99495065, 0.10036534, 1, 4.387104e-09, -4.349067e-08, 1.2136127, 4.1035457, -0.006850547)
+
+[node name="AggroRange" type="Area3D" parent="Armature/Skeleton3D/RootBone" index="1" unique_id=1134148029]
+
+[node name="AggroRange" type="CollisionShape3D" parent="Armature/Skeleton3D/RootBone/AggroRange" index="0" unique_id=59974716]
+shape = SubResource("SphereShape3D_teyar")
+
+[node name="Root" type="LimboHSM" parent="." index="3" unique_id=63098536]
+blackboard_plan = ExtResource("3_1h85i")
+
+[node name="spin - get players away they hort me" type="LimboState" parent="Root" index="0" unique_id=697419133 node_paths=PackedStringArray("hit_boxes", "animation_player")]
+script = ExtResource("3_2ri2w")
+hit_boxes = [NodePath("../../Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart1/LeftLeg1"), NodePath("../../Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart2/LeftLeg2"), NodePath("../../Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart3/LeftLeg3"), NodePath("../../Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart4/LeftLeg4"), NodePath("../../Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart5/LeftLeg5"), NodePath("../../Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart6/LeftLeg6"), NodePath("../../Armature/Skeleton3D/HitAndHurtBoxes/RightSquishyLeg/RightSquishyLeg/RightLeg1"), NodePath("../../Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart2/LeftLeg2"), NodePath("../../Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart3/LeftLeg3"), NodePath("../../Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart4/LeftLeg4"), NodePath("../../Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart5/LeftLeg5"), NodePath("../../Armature/Skeleton3D/HitAndHurtBoxes/LeftSquishyLeg/LeftSquishyLegPart6/LeftLeg6"), NodePath("../../Armature/Skeleton3D/HitBoxes/ArmoredKneeLeftBack/KneeLeftBack"), NodePath("../../Armature/Skeleton3D/HitBoxes/ArmoredKneeRightBack/KneeRightBack"), NodePath("../../Armature/Skeleton3D/HitBoxes/ArmoredKneeLeftFront/KneeLeftFront"), NodePath("../../Armature/Skeleton3D/HitBoxes/ArmoredKneeRightFront/KneeRightFront")]
+animation_player = NodePath("../../AnimationPlayer")
+
+[node name="out of ammo" type="LimboHSM" parent="Root" index="1" unique_id=140526674]
+blackboard_plan = SubResource("BlackboardPlan_flawj")
+
+[node name="get valid target into suck range" type="LimboState" parent="Root/out of ammo" index="0" unique_id=1209865498]
+script = ExtResource("5_16ebe")
+
+[node name="turn on da vacccum while target in range" type="LimboState" parent="Root/out of ammo" index="1" unique_id=888357213 node_paths=PackedStringArray("sucking_boxes")]
+script = ExtResource("5_flawj")
+sucking_boxes = [NodePath("../../../Armature/Skeleton3D/SuckingUpStuffArea/SuckageHappensHere")]
+
+[node name="shoot at new target player or other rigid body in range" type="LimboState" parent="Root" index="2" unique_id=1939337396]
+script = ExtResource("7_teyar")

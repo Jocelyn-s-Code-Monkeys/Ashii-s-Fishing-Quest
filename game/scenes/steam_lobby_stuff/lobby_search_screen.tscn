@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://dijfr0d4tmgks"]
+
+[ext_resource type="Script" uid="uid://cfq3vur2q2rdw" path="res://scripts/steam_lobby_stuff/lobby_search_screen.gd" id="1_kni26"]
+[ext_resource type="PackedScene" uid="uid://yx3og2tvh3w2" path="res://scenes/steam_lobby_stuff/lobby_search_entry.tscn" id="2_kic7s"]
+[ext_resource type="PackedScene" uid="uid://bgum1lba7esba" path="res://scenes/steam_lobby_stuff/lobby_search_filters.tscn" id="3_kobrh"]
+
+[node name="LobbySearchScreen" type="Window" unique_id=1045965735 node_paths=PackedStringArray("show_filters_button", "refresh_query_search", "close_button", "lobby_filter_popup", "lobby_container")]
+oversampling_override = 1.0
+mode = 2
+title = "Lobby List"
+initial_position = 1
+size = Vector2i(500, 350)
+theme_override_font_sizes/title_font_size = 25
+script = ExtResource("1_kni26")
+show_filters_button = NodePath("VBox/MarginContainer/Controls/Filters")
+refresh_query_search = NodePath("VBox/MarginContainer/Controls/Refresh")
+close_button = NodePath("VBox/MarginContainer/Controls/Close")
+lobby_filter_popup = NodePath("LobbyFilters")
+lobby_container = NodePath("VBox/ScrollyWolly/Panel/MarginContainer/LobbyVBox")
+LOBBY_ENTRY_SCENE = ExtResource("2_kic7s")
+
+[node name="Panel" type="Panel" parent="." unique_id=180325205]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1210977475]
+custom_maximum_size = Vector2(-1, 300)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 310.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="ScrollyWolly" type="ScrollContainer" parent="VBox" unique_id=652906283]
+custom_minimum_size = Vector2(0, 540)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="Panel" type="Panel" parent="VBox/ScrollyWolly" unique_id=811957697]
+custom_minimum_size = Vector2(0, 540)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBox/ScrollyWolly/Panel" unique_id=1508965046]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -265.0
+offset_right = 265.0
+offset_bottom = 420.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+
+[node name="LobbyVBox" type="VBoxContainer" parent="VBox/ScrollyWolly/Panel/MarginContainer" unique_id=647979591]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 0
+
+[node name="LobbySearchEntry" parent="VBox/ScrollyWolly/Panel/MarginContainer/LobbyVBox" unique_id=289028217 instance=ExtResource("2_kic7s")]
+layout_mode = 2
+
+[node name="LobbySearchEntry2" parent="VBox/ScrollyWolly/Panel/MarginContainer/LobbyVBox" unique_id=243189697 instance=ExtResource("2_kic7s")]
+layout_mode = 2
+
+[node name="LobbySearchEntry3" parent="VBox/ScrollyWolly/Panel/MarginContainer/LobbyVBox" unique_id=209840156 instance=ExtResource("2_kic7s")]
+layout_mode = 2
+
+[node name="LobbySearchEntry4" parent="VBox/ScrollyWolly/Panel/MarginContainer/LobbyVBox" unique_id=1097724825 instance=ExtResource("2_kic7s")]
+layout_mode = 2
+
+[node name="LobbySearchEntry5" parent="VBox/ScrollyWolly/Panel/MarginContainer/LobbyVBox" unique_id=959264674 instance=ExtResource("2_kic7s")]
+layout_mode = 2
+
+[node name="LobbySearchEntry6" parent="VBox/ScrollyWolly/Panel/MarginContainer/LobbyVBox" unique_id=873759516 instance=ExtResource("2_kic7s")]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBox" unique_id=1717752877]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="Controls" type="HBoxContainer" parent="VBox/MarginContainer" unique_id=1118092315]
+layout_mode = 2
+
+[node name="Filters" type="Button" parent="VBox/MarginContainer/Controls" unique_id=1452338482]
+layout_mode = 2
+text = "Filters"
+
+[node name="SpacerTiny" type="Control" parent="VBox/MarginContainer/Controls" unique_id=1001055252]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+
+[node name="Refresh" type="Button" parent="VBox/MarginContainer/Controls" unique_id=960524634]
+layout_mode = 2
+text = "Refresh"
+
+[node name="Spacer" type="Control" parent="VBox/MarginContainer/Controls" unique_id=1883564648]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Close" type="Button" parent="VBox/MarginContainer/Controls" unique_id=1677148574]
+layout_mode = 2
+text = "Close"
+
+[node name="LobbyFilters" parent="." unique_id=1530206536 instance=ExtResource("3_kobrh")]
+visible = false

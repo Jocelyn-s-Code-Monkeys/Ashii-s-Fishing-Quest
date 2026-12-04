@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://bgum1lba7esba"]
+
+[ext_resource type="Script" uid="uid://wvicpcf3v3ef" path="res://scripts/steam_lobby_stuff/lobby_search_filters.gd" id="1_6sf43"]
+
+[node name="LobbyFilters" type="Window" unique_id=504327338 node_paths=PackedStringArray("cancel_button", "search_distance_options", "open_player_slots_spin_box", "max_query_size_spin_box", "lobby_data_search_line_edit", "lobby_name_line_edit")]
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(542, 400)
+script = ExtResource("1_6sf43")
+cancel_button = NodePath("LobbyFilters/VBox/Controls/Close")
+search_distance_options = NodePath("LobbyFilters/VBox/LobbySearchOptions/Search Distance/SearchDistance")
+open_player_slots_spin_box = NodePath("LobbyFilters/VBox/LobbySearchOptions/OpenPlayerSlots/SlotsLeft")
+max_query_size_spin_box = NodePath("LobbyFilters/VBox/LobbySearchOptions/Max Query Size/QuerySize")
+lobby_data_search_line_edit = NodePath("LobbyFilters/VBox/LobbySearchOptions/LobbySearchTerms/Terms")
+lobby_name_line_edit = NodePath("LobbyFilters/VBox/LobbySearchOptions/LobbyName/Name")
+
+[node name="Panel" type="Panel" parent="." unique_id=1345090718]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LobbyFilters" type="MarginContainer" parent="." unique_id=1060925802]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.95, 0.95)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+
+[node name="VBox" type="VBoxContainer" parent="LobbyFilters" unique_id=1210977475]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Lobby List" type="Label" parent="LobbyFilters/VBox" unique_id=1836308688]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Lobby Filters"
+horizontal_alignment = 1
+
+[node name="LobbySearchOptions" type="VBoxContainer" parent="LobbyFilters/VBox" unique_id=708601620]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="Search Distance" type="HBoxContainer" parent="LobbyFilters/VBox/LobbySearchOptions" unique_id=1412348635]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LobbyFilters/VBox/LobbySearchOptions/Search Distance" unique_id=749838705]
+layout_mode = 2
+text = "Search Distance"
+
+[node name="Spacer" type="Control" parent="LobbyFilters/VBox/LobbySearchOptions/Search Distance" unique_id=565599718]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SearchDistance" type="OptionButton" parent="LobbyFilters/VBox/LobbySearchOptions/Search Distance" unique_id=999899316]
+editor_description = "Based on the enums provided by https://godotsteam.com/classes/matchmaking/#lobbydistancefilter"
+layout_mode = 2
+selected = 3
+allow_reselect = true
+item_count = 4
+popup/item_0/text = "Close"
+popup/item_0/id = 0
+popup/item_1/text = "Default"
+popup/item_1/id = 1
+popup/item_2/text = "Far"
+popup/item_2/id = 2
+popup/item_3/text = "Worldwide"
+popup/item_3/id = 3
+
+[node name="OpenPlayerSlots" type="HBoxContainer" parent="LobbyFilters/VBox/LobbySearchOptions" unique_id=109950944]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LobbyFilters/VBox/LobbySearchOptions/OpenPlayerSlots" unique_id=103566502]
+layout_mode = 2
+text = "Open Player Slots"
+
+[node name="Spacer" type="Control" parent="LobbyFilters/VBox/LobbySearchOptions/OpenPlayerSlots" unique_id=1571879209]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SlotsLeft" type="SpinBox" parent="LobbyFilters/VBox/LobbySearchOptions/OpenPlayerSlots" unique_id=1319090940]
+layout_mode = 2
+min_value = 1.0
+max_value = 4.0
+value = 4.0
+
+[node name="Max Query Size" type="HBoxContainer" parent="LobbyFilters/VBox/LobbySearchOptions" unique_id=1357007641]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LobbyFilters/VBox/LobbySearchOptions/Max Query Size" unique_id=874741551]
+layout_mode = 2
+text = "Max Lobbies Returned"
+
+[node name="Spacer" type="Control" parent="LobbyFilters/VBox/LobbySearchOptions/Max Query Size" unique_id=637440114]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="QuerySize" type="SpinBox" parent="LobbyFilters/VBox/LobbySearchOptions/Max Query Size" unique_id=1776294920]
+layout_mode = 2
+min_value = 1.0
+max_value = 50.0
+value = 25.0
+
+[node name="LobbySearchTerms" type="HBoxContainer" parent="LobbyFilters/VBox/LobbySearchOptions" unique_id=1978706925]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LobbyFilters/VBox/LobbySearchOptions/LobbySearchTerms" unique_id=832862079]
+layout_mode = 2
+text = "Lobby Tags"
+
+[node name="Spacer" type="Control" parent="LobbyFilters/VBox/LobbySearchOptions/LobbySearchTerms" unique_id=518942199]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Terms" type="LineEdit" parent="LobbyFilters/VBox/LobbySearchOptions/LobbySearchTerms" unique_id=2139179129]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+placeholder_text = "Search terms - key:pair, key2:pair2, etc..."
+
+[node name="LobbyName" type="HBoxContainer" parent="LobbyFilters/VBox/LobbySearchOptions" unique_id=747843998]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LobbyFilters/VBox/LobbySearchOptions/LobbyName" unique_id=173228711]
+layout_mode = 2
+text = "Lobby Name (optional)"
+
+[node name="Spacer" type="Control" parent="LobbyFilters/VBox/LobbySearchOptions/LobbyName" unique_id=469335856]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="LineEdit" parent="LobbyFilters/VBox/LobbySearchOptions/LobbyName" unique_id=1752031684]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+text = "Gawn ta Thortons fur fising lur"
+placeholder_text = "lobby name here"
+
+[node name="Controls" type="HBoxContainer" parent="LobbyFilters/VBox" unique_id=1118092315]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="LobbyFilters/VBox/Controls" unique_id=1883564648]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Close" type="Button" parent="LobbyFilters/VBox/Controls" unique_id=1677148574]
+layout_mode = 2
+text = "Close"

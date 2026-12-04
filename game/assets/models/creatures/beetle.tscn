@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ds66afe4heasd"]
+
+[ext_resource type="PackedScene" uid="uid://d2mkav5o6wwub" path="res://assets/models/creatures/beetle.glb" id="1_msndw"]
+
+[node name="beetle" unique_id=955156704 instance=ExtResource("1_msndw")]
+
+[node name="Skeleton3D" parent="armature_beetle" parent_id_path=PackedInt32Array(128409943) index="0" unique_id=683606190]
+bones/1/rotation = Quaternion(-0.14991488, 0.20531285, -0.7992235, 0.5446229)
+bones/4/rotation = Quaternion(-0.14991435, -0.20531256, 0.7992235, 0.544623)
+bones/7/rotation = Quaternion(-0.19945508, 0.112811066, -0.38202196, 0.8952936)
+bones/10/rotation = Quaternion(-0.1994549, -0.11281059, 0.382022, 0.8952937)
+bones/13/rotation = Quaternion(-0.17266032, 0.16013671, -0.6608921, 0.7125772)
+bones/16/rotation = Quaternion(-0.17265995, -0.16013633, 0.6608921, 0.71257734)

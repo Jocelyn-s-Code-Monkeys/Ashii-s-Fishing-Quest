@@ -1,0 +1,20 @@
+# Engine is a separate repo (fork of godotengine/godot), cloned locally into engine/
+/engine/
+
+# Godot 4+
+.godot/
+*.translation
+*.pck
+*.tmp
+~*.dll
+.nomedia
+.import/
+/game/android/
+/build/
+/export/
+
+# Editors / OS
+.vscode/
+.DS_Store
+Thumbs.db
+exports/

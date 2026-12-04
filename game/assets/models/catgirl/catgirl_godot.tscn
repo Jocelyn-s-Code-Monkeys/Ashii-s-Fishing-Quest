@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dn4hri7edehr3"]
+
+[ext_resource type="PackedScene" uid="uid://rsogi588vu28" path="res://assets/models/catgirl/catgirl-godot.glb" id="1_wl26u"]
+
+[node name="catgirl-godot" unique_id=148263498 instance=ExtResource("1_wl26u")]
+
+[node name="Armature_Skeleton3D#LeftHandSocket" type="BoneAttachment3D" parent="Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(87091633) index="4" unique_id=1173134785]
+bone_name = "LeftHand"
+bone_idx = 57
+
+[node name="Armature_Skeleton3D#RightHandSocket" type="BoneAttachment3D" parent="Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(87091633) index="5" unique_id=345038401]
+bone_name = "RightHand"
+bone_idx = 77

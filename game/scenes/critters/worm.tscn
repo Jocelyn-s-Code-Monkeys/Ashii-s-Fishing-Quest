@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://3mkg6nfyac2f"]
+
+[ext_resource type="Script" uid="uid://bhsuwvh4580ec" path="res://scenes/critters/dig_bait.gd" id="1_mmd53"]
+[ext_resource type="Resource" uid="uid://bvf3jra3t57yw" path="res://resources/items/worm.tres" id="2_1gpta"]
+[ext_resource type="Curve" uid="uid://5tfftvshkd7y" path="res://scenes/critters/worm_speed_distribution.tres" id="2_icdyk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0pmb"]
+albedo_color = Color(0.87607515, 0.5743772, 0.65807366, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0ft7f"]
+material = SubResource("StandardMaterial3D_v0pmb")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mmd53"]
+size = Vector3(0.31773376, 0.4050293, 1.1419678)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_icdyk"]
+properties/0/path = NodePath(".:speed")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:flee_direction")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:position")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:rotation")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:visible")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+
+[node name="Worm" type="RigidBody3D" unique_id=791724085 groups=["Bait"]]
+collision_layer = 12
+collision_mask = 3
+gravity_scale = 0.0
+script = ExtResource("1_mmd53")
+item_resource = ExtResource("2_1gpta")
+speed_curve = ExtResource("2_icdyk")
+max_speed = 2.0
+
+[node name="Scale" type="Node3D" parent="." unique_id=666079760]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Scale" unique_id=1396723928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.1694024)
+mesh = SubResource("BoxMesh_0ft7f")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Scale" unique_id=1618157142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.2996123)
+mesh = SubResource("BoxMesh_0ft7f")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Scale" unique_id=1669264775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.048899535)
+mesh = SubResource("BoxMesh_0ft7f")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Scale" unique_id=632412061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0873388)
+mesh = SubResource("BoxMesh_0ft7f")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Scale" unique_id=1403347709]
+transform = Transform3D(0.673924, 0, 0, 0, 0.673924, 0, 0, 0, 5.0592613, 0.018131495, 0, -0.012652398)
+mesh = SubResource("BoxMesh_0ft7f")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Scale" unique_id=871918417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2115054)
+mesh = SubResource("BoxMesh_0ft7f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1425063305 groups=["Bait"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0037460327, 0.02746582, 0.018493652)
+shape = SubResource("BoxShape3D_mmd53")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2074731848]
+replication_config = SubResource("SceneReplicationConfig_icdyk")
