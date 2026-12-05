@@ -242,7 +242,6 @@ common/physics_interpolation=true
 
 [rendering]
 
-renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="forward_plus"
 
 [shader_globals]
