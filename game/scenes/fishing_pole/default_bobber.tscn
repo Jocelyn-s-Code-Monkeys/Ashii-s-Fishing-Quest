@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cjfdqveyjl7lc"]
+
+[ext_resource type="Script" uid="uid://cll72nekbddgd" path="res://scenes/fishing_pole/bobber.gd" id="1_whajs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xa1ir"]
+albedo_color = Color(1, 0.39215687, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_xa1ir"]
+material = SubResource("StandardMaterial3D_xa1ir")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ghk1x"]
+radius = 0.1
+
+[node name="Bobber" type="RigidBody3D" unique_id=627972332 node_paths=PackedStringArray("fish_on_hook_notification", "hooked_on_grace_period")]
+collision_layer = 16
+collision_mask = 9
+freeze = true
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_whajs")
+fish_on_hook_notification = NodePath("MeshInstance3D/Label3D")
+hooked_on_grace_period = NodePath("GracePeriod")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1695946744]
+mesh = SubResource("SphereMesh_xa1ir")
+
+[node name="Label3D" type="Label3D" parent="MeshInstance3D" unique_id=632911404]
+visible = false
+pixel_size = 0.0075
+billboard = 1
+modulate = Color(0.84705883, 0.07058824, 0.13333334, 1)
+text = "!!"
+font_size = 256
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=844970918]
+shape = SubResource("SphereShape3D_ghk1x")
+
+[node name="BobberMarker" type="Marker3D" parent="." unique_id=913428780]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
+
+[node name="GracePeriod" type="Timer" parent="." unique_id=1971873308]

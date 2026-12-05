@@ -3,3 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://ca3unf4erfjed" path="res://assets/ui/3D_arrow_pointer.glb" id="1_go3b4"]
 
 [node name="3D_arrow_pointer" unique_id=170629679 instance=ExtResource("1_go3b4")]
+
+[node name="Cube" parent="." index="0" unique_id=1810751523]
+transform = Transform3D(-0.06134951, 0, -0.9981164, 0, 1, 0, 0.9981164, 0, -0.06134951, 0, 2.4022977, 0)
+
+[node name="Torus" parent="." index="1" unique_id=1681308440]
+transform = Transform3D(2.3136995, 0, 0, 0, 1, 0, 0, 0, 2.3136995, 0, 0, 0)

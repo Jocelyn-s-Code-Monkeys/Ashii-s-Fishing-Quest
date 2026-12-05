@@ -8,6 +8,8 @@ class_name FishingPole extends Node3D
 @export var fishing_line_start: Marker3D
 @export var bobber_marker: Marker3D
 @export var bobber_start_position: Marker3D
+@export var aim_location : Marker3D
+@export var hit_location : Node3D
 
 # ----Sound----
 @export var audio_player: AudioStreamPlayer
@@ -15,7 +17,7 @@ var hook_sfx = preload("res://audio/sfx/ui_exclaim.mp3")
 
 var bobber_cast: bool = false
 var fish_currently_hooked: bool = false
-
+const CASTING_SPEED : float = 1500
 
 func _ready() -> void:
 	bobber.set_physics_process(false)
@@ -77,7 +79,7 @@ func fish_hooked(hooked) -> void:
 @rpc("reliable", "any_peer", "call_local")
 func _on_player_hooked_fish(peer_id : int) -> void:
 	var player := LobbyManager.instance.get_player_from_peer_id(peer_id)
-	bobber.notify_hook(player.player_controller.global_position)
+	bobber.notify_fish_on_hook(player.player_controller.global_position)
 
 
 
@@ -98,11 +100,11 @@ func _on_player_attempt_cast(peer_id : int) -> void:
 	# fishing_line.show()
 
 	# Yeet that bobber
-	var force : Vector3 = 1000 * (player.player_controller.visuals.global_transform.basis.z) + 500 * Vector3.UP
+	var starting_velocity : Vector3 = _cast_toward_aim_location(player)
 	bobber.freeze = false
 	bobber.top_level = true
 	bobber.set_physics_process(true)
-	bobber.apply_force(force)
+	bobber.linear_velocity = starting_velocity
 
 
 func reel_in(player : PlayerMetadata) -> void:
@@ -115,16 +117,7 @@ func reel_in(player : PlayerMetadata) -> void:
 		ChaosSystem.instance._decrease_chaos()
 
 	bobber_cast = false
-
-	bobber.freeze = true
-	bobber.top_level = false
-	bobber.set_physics_process(false)
-
-	bobber.global_position = bobber_start_position.global_position
-
-	# In case we reeled in before the fishing timer went off it needs to be cancelled
-	# It's kind of trash being set up this way...
-	bobber.cancel_fish_delay_timer()
+	bobber.reel_in_bobber(bobber_start_position.global_position)
 
 @rpc("reliable", "call_local", "any_peer")
 func remove_from_server_control() -> void:
@@ -132,3 +125,50 @@ func remove_from_server_control() -> void:
 		remove_from_server_control.rpc_id(1)
 		return
 	self.queue_free()
+
+
+##assumes there is NO dampening
+func _cast_toward_aim_location(player : PlayerMetadata) -> Vector3:
+	var starting_velocity : Vector3 = Vector3.ZERO
+	var gravity_scalar : float = bobber.gravity_scale
+	var horizontal_dist : float = sqrt((aim_location.x - bobber_start_position.global_position.x) ** 2 + (aim_location.z - bobber_start_position.global_position.z) ** 2)
+	var vertical_dist : float = aim_location.y - bobber_start_position.global_position.y
+	var discriminate : float = (CASTING_SPEED ** 4) - gravity_scalar * (gravity_scalar * (horizontal_dist ** 2) + 2 * vertical_dist * (CASTING_SPEED ** 2))
+	
+	##there are no solutions we cannot throw that far ever
+	if discriminate < 0 or is_zero_approx(horizontal_dist):
+		return starting_velocity
+	
+	##use - for low arc, + for high arc
+	var radians = atan(((CASTING_SPEED ** 2) + sqrt(discriminate)) / (gravity_scalar * horizontal_dist))
+	var player_forward := player.player_controller.visuals.global_transform.basis.z
+	var player_right := player.player_controller.visuals.global_transform.basis.x
+	starting_velocity = player_forward.rotated(player_right, radians) * CASTING_SPEED
+	return starting_velocity
+
+func _on_attempt_to_move_aim(new_aim_location : Vector3) -> void:
+	##trace arc looking for collisions
+	var peer_id : int = multiplayer.get_unique_id()
+	var player := LobbyManager.instance.get_player_from_peer_id(peer_id)
+	var current_velocity = _cast_toward_aim_location(player)
+	if current_velocity.is_zero_approx():
+		return
+	var original_transform := bobber.transform
+	var current_location := bobber_start_position.global_position
+	const TIME_STEP : float = 0.3
+	var MAX_STEPS : int = 300
+	
+	for i in MAX_STEPS:
+		current_velocity.y -= bobber.gravity_scale * TIME_STEP
+		var motion : Vector3 = current_velocity * TIME_STEP
+		bobber.global_position = current_location
+		var collision := bobber.move_and_collide(motion, true)
+		if collision:
+			hit_location.global_position = collision.get_position()
+			##TODO rotate marker so the up = normal 
+			collision.get_normal()
+			break
+		else:
+			current_location += motion
+	bobber.transform = original_transform
+	aim_location.global_position = new_aim_location

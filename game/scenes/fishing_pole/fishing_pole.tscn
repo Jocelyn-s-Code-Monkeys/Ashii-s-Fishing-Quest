@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bk23nmdgio3vq"]
 
 [ext_resource type="Script" uid="uid://da8rgjwdclbcw" path="res://scenes/fishing_pole/fishing_pole.gd" id="1_ghk1x"]
-[ext_resource type="Script" uid="uid://cll72nekbddgd" path="res://scenes/fishing_pole/bobber.gd" id="2_db0tb"]
 [ext_resource type="Resource" uid="uid://cfjaugs11d535" path="res://resources/items/fishing_pole.tres" id="2_fno7m"]
+[ext_resource type="PackedScene" uid="uid://cjfdqveyjl7lc" path="res://scenes/fishing_pole/default_bobber.tscn" id="3_tregw"]
 [ext_resource type="PackedScene" uid="uid://dst43dkorvq2b" path="res://assets/ui/3d_arrow_pointer.tscn" id="4_tregw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ynw10"]
@@ -32,17 +32,6 @@ top_radius = 0.035
 bottom_radius = 0.035
 height = 0.02
 radial_segments = 16
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xa1ir"]
-albedo_color = Color(1, 0.39215687, 0, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_xa1ir"]
-material = SubResource("StandardMaterial3D_xa1ir")
-radius = 0.1
-height = 0.2
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_ghk1x"]
-radius = 0.1
 
 [node name="FishingPole" type="Node3D" unique_id=748185126 node_paths=PackedStringArray("bobber", "line", "fishing_line_start", "bobber_marker", "bobber_start_position", "audio_player")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.1, 0)
@@ -81,43 +70,17 @@ mesh = SubResource("CylinderMesh_fno7m")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.05358558, -0.65380585, 0)
 mesh = SubResource("CylinderMesh_tregw")
 
-[node name="Bobber" type="RigidBody3D" parent="." unique_id=632675122 node_paths=PackedStringArray("label_3d")]
+[node name="Bobber" parent="." unique_id=627972332 instance=ExtResource("3_tregw")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 2, 0)
-collision_layer = 16
-freeze = true
-contact_monitor = true
-max_contacts_reported = 1
-script = ExtResource("2_db0tb")
-label_3d = NodePath("MeshInstance3D/Label3D")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Bobber" unique_id=2137278424]
-mesh = SubResource("SphereMesh_xa1ir")
-
-[node name="Label3D" type="Label3D" parent="Bobber/MeshInstance3D" unique_id=681557926]
-visible = false
-pixel_size = 0.0075
-billboard = 1
-modulate = Color(0.84705883, 0.07058824, 0.13333334, 1)
-text = "!!"
-font_size = 256
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bobber" unique_id=1658851877]
-shape = SubResource("SphereShape3D_ghk1x")
-
-[node name="BobberMarker" type="Marker3D" parent="Bobber" unique_id=1988463378]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
-
-[node name="RayCast3D" type="RayCast3D" parent="Bobber" unique_id=1294600004]
-target_position = Vector3(0, -0.15, 0)
-
-[node name="FishBiteTimer" type="Timer" parent="Bobber" unique_id=504008798]
-unique_name_in_owner = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=150180613]
 
-[node name="AimLocation" parent="." unique_id=170629679 instance=ExtResource("4_tregw")]
+[node name="ActualHitLocation" parent="." unique_id=170629679 instance=ExtResource("4_tregw")]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
 top_level = true
 visible = false
+
+[node name="AimLocation" type="Marker3D" parent="." unique_id=1917850791]
+
+[editable path="Bobber"]
