@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://da8rgjwdclbcw" path="res://scenes/fishing_pole/fishing_pole.gd" id="1_ghk1x"]
 [ext_resource type="Script" uid="uid://cll72nekbddgd" path="res://scenes/fishing_pole/bobber.gd" id="2_db0tb"]
 [ext_resource type="Resource" uid="uid://cfjaugs11d535" path="res://resources/items/fishing_pole.tres" id="2_fno7m"]
+[ext_resource type="PackedScene" uid="uid://dst43dkorvq2b" path="res://assets/ui/3d_arrow_pointer.tscn" id="4_tregw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ynw10"]
 shading_mode = 0
@@ -115,3 +116,8 @@ target_position = Vector3(0, -0.15, 0)
 unique_name_in_owner = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=150180613]
+
+[node name="AimLocation" parent="." unique_id=170629679 instance=ExtResource("4_tregw")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+top_level = true
+visible = false

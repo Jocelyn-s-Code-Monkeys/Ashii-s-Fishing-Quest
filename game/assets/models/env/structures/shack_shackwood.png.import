@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bt22vpjrk23tu"
+uid="uid://c7hr87fyjbhdf"
 path.s3tc="res://.godot/imported/shack_shackwood.png-5f61753ff82743009f89f4220c4d39e0.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "955adf4572956dc2fa73a037ef9e8e07"
 }
 
 [deps]

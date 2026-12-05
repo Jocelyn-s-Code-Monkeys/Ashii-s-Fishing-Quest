@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfsryrbxexnb1"
+uid="uid://da0c0wnutr2gp"
 path.s3tc="res://.godot/imported/shack_shackroof.png-c9d3f0c84a4b8c75b882c48a28f8b74c.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "e1436f899b2ee5c4fb3263e23f6ac010"
 }
 
 [deps]
