@@ -146,6 +146,9 @@ func _cast_toward_aim_location(player : PlayerMetadata) -> Vector3:
 	starting_velocity = player_forward.rotated(player_right, radians) * CASTING_SPEED
 	return starting_velocity
 
+
+##TODO call this when we try to move aim location - we will swap to first person on "hold" otherwise we keep this aim location relative to player forward.
+## then we can aim with mouse (should freeze player rotation)
 func _on_attempt_to_move_aim(new_aim_location : Vector3) -> void:
 	##trace arc looking for collisions
 	var peer_id : int = multiplayer.get_unique_id()
