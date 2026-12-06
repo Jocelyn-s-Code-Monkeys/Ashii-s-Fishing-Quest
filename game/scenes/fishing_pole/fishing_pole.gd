@@ -8,8 +8,10 @@ class_name FishingPole extends Node3D
 @export var fishing_line_start: Marker3D
 @export var bobber_marker: Marker3D
 @export var bobber_start_position: Marker3D
-@export var aim_location : Marker3D
+
 @export var hit_location : Node3D
+@export var aiming_timer : Timer
+var old_camera : Camera3D
 
 # ----Sound----
 @export var audio_player: AudioStreamPlayer
@@ -17,16 +19,29 @@ var hook_sfx = preload("res://audio/sfx/ui_exclaim.mp3")
 
 var bobber_cast: bool = false
 var fish_currently_hooked: bool = false
-const CASTING_SPEED : float = 1500
+const CASTING_SPEED : float = 10
+var should_update_aim : bool = false
 
 func _ready() -> void:
 	bobber.set_physics_process(false)
 	bobber.fish_bit_bobber.connect(fish_hooked)
 	
 	audio_player.stream = hook_sfx
+	
+	aiming_timer.one_shot = true
+	aiming_timer.timeout.connect(_swap_to_aiming_camera)
+	
+	var player := LobbyManager.instance.get_player_from_peer_id(multiplayer.get_unique_id())
+	var starting_aim_location : Vector3 = player.player_controller.visuals.global_position
+	starting_aim_location -= player.player_controller.visuals.global_basis.z * CASTING_SPEED
+	player.player_controller.aim_location.global_position = starting_aim_location
+	hit_location.global_position = starting_aim_location
+	hit_location.visible = true
 
 
 func _process(_delta: float) -> void:
+	_update_aim()
+	
 	## Docs: https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/immediatemesh.html
 	# Clean up before drawing.
 	line.mesh.clear_surfaces()
@@ -82,10 +97,47 @@ func _on_player_hooked_fish(peer_id : int) -> void:
 	bobber.notify_fish_on_hook(player.player_controller.global_position)
 
 
-
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_released() and event.is_action("cast"):
+	if event.is_action_pressed("cast", false):
+		aiming_timer.start(0.5)
+		if bobber_cast:
+			_on_player_attempt_cast.rpc_id(1, multiplayer.get_unique_id())
+
+	elif event.is_action_released("cast"):
+		aiming_timer.stop()
+		_swap_camera_back()
 		_on_player_attempt_cast.rpc_id(1, multiplayer.get_unique_id())
+
+
+func _update_aim():
+	if not should_update_aim:
+		return
+	var player := LobbyManager.instance.get_player_from_peer_id(multiplayer.get_unique_id())
+	# INTERACT WITH ITEMS
+	var space_state = get_world_3d().direct_space_state
+	# use global coordinates, not local to node
+	var interact_look_direction = -player.player_controller.third_person_cam.global_transform.basis.z
+	var query = PhysicsRayQueryParameters3D.create(player.player_controller.third_person_cam.global_position,
+	player.player_controller.third_person_cam.global_position + interact_look_direction * player.player_controller.INTERACT_RAYCAST_LENGTH)
+	query.collision_mask = 4 | 1;
+	query.collide_with_bodies = true
+	query.collide_with_areas = true
+	var result = space_state.intersect_ray(query)
+	if result:
+		_on_attempt_to_move_aim(result.position)
+
+
+func _swap_to_aiming_camera() -> void:
+	var player := LobbyManager.instance.get_player_from_peer_id(multiplayer.get_unique_id())
+	old_camera = player.player_controller.active_camera
+	player.player_controller.active_camera = player.player_controller.first_person_cam
+	should_update_aim = true
+
+
+func _swap_camera_back() -> void:
+	var player := LobbyManager.instance.get_player_from_peer_id(multiplayer.get_unique_id())
+	player.player_controller.active_camera = old_camera
+	should_update_aim = false
 
 
 @rpc("reliable", "any_peer", "call_local")
@@ -100,7 +152,7 @@ func _on_player_attempt_cast(peer_id : int) -> void:
 	# fishing_line.show()
 
 	# Yeet that bobber
-	var starting_velocity : Vector3 = _cast_toward_aim_location(player)
+	var starting_velocity : Vector3 = _cast_toward_aim_location(player.player_controller.aim_location.global_position)
 	bobber.freeze = false
 	bobber.top_level = true
 	bobber.set_physics_process(true)
@@ -117,6 +169,7 @@ func reel_in(player : PlayerMetadata) -> void:
 		ChaosSystem.instance._decrease_chaos()
 
 	bobber_cast = false
+	#hit_location.visible = false
 	bobber.reel_in_bobber(bobber_start_position.global_position)
 
 @rpc("reliable", "call_local", "any_peer")
@@ -128,22 +181,24 @@ func remove_from_server_control() -> void:
 
 
 ##assumes there is NO dampening
-func _cast_toward_aim_location(player : PlayerMetadata) -> Vector3:
+func _cast_toward_aim_location(aim_location : Vector3) -> Vector3:
 	var starting_velocity : Vector3 = Vector3.ZERO
 	var gravity_scalar : float = bobber.gravity_scale
-	var horizontal_dist : float = sqrt((aim_location.x - bobber_start_position.global_position.x) ** 2 + (aim_location.z - bobber_start_position.global_position.z) ** 2)
-	var vertical_dist : float = aim_location.y - bobber_start_position.global_position.y
-	var discriminate : float = (CASTING_SPEED ** 4) - gravity_scalar * (gravity_scalar * (horizontal_dist ** 2) + 2 * vertical_dist * (CASTING_SPEED ** 2))
-	
+	var difference := aim_location - bobber_start_position.global_position
+	var dx := Vector3(difference.x, 0, difference.z)
+	var horizontal_dist : float = dx.length()
+	var vertical_dist : float = difference.y
+	var discriminate : float = (CASTING_SPEED ** 2) - (gravity_scalar * (gravity_scalar * (horizontal_dist ** 2) + 2 * vertical_dist * (CASTING_SPEED ** 2)))
 	##there are no solutions we cannot throw that far ever
 	if discriminate < 0 or is_zero_approx(horizontal_dist):
+		#printerr("no valid discriminate cannot reach distance")
 		return starting_velocity
 	
 	##use - for low arc, + for high arc
-	var radians = atan(((CASTING_SPEED ** 2) + sqrt(discriminate)) / (gravity_scalar * horizontal_dist))
-	var player_forward := player.player_controller.visuals.global_transform.basis.z
-	var player_right := player.player_controller.visuals.global_transform.basis.x
-	starting_velocity = player_forward.rotated(player_right, radians) * CASTING_SPEED
+	var radians = atan2((CASTING_SPEED ** 2) + sqrt(discriminate), gravity_scalar * horizontal_dist)
+	dx = dx.normalized()
+	starting_velocity = dx * (CASTING_SPEED * cos(radians))
+	starting_velocity.y = CASTING_SPEED * sin(radians)
 	return starting_velocity
 
 
@@ -153,25 +208,38 @@ func _on_attempt_to_move_aim(new_aim_location : Vector3) -> void:
 	##trace arc looking for collisions
 	var peer_id : int = multiplayer.get_unique_id()
 	var player := LobbyManager.instance.get_player_from_peer_id(peer_id)
-	var current_velocity = _cast_toward_aim_location(player)
+	var current_velocity = _cast_toward_aim_location(new_aim_location)
 	if current_velocity.is_zero_approx():
 		return
 	var original_transform := bobber.transform
 	var current_location := bobber_start_position.global_position
 	const TIME_STEP : float = 0.3
 	var MAX_STEPS : int = 300
+	#print("bobber location ", bobber.global_position, " vs player location ", player.player_controller.visuals.global_position)
+	#print("current_velocity ", current_velocity)
 	
 	for i in MAX_STEPS:
 		current_velocity.y -= bobber.gravity_scale * TIME_STEP
 		var motion : Vector3 = current_velocity * TIME_STEP
-		bobber.global_position = current_location
-		var collision := bobber.move_and_collide(motion, true)
-		if collision:
-			hit_location.global_position = collision.get_position()
-			##TODO rotate marker so the up = normal 
-			collision.get_normal()
+		var next_position := current_location + motion
+		
+		bobber.shape_cast.global_position = current_location
+		bobber.shape_cast.target_position = bobber.shape_cast.to_local(next_position)
+		bobber.shape_cast.force_shapecast_update()
+		
+		if bobber.shape_cast.is_colliding():
+			#var collider := bobber.shape_cast.get_collider(0)
+			#print("[intercepted] collider: ", collider.owner.name)
+			var intercepted_location := bobber.shape_cast.get_collision_point(0)
+			bobber.global_position = intercepted_location
+			hit_location.global_position = intercepted_location
+			var normal = bobber.ray_cast.get_collision_normal()
+			var up_dir: Vector3 = Vector3.UP if abs(normal.y) < 0.99 else Vector3.FORWARD
+			hit_location.global_basis = Basis.looking_at(up_dir, normal)
+			hit_location.scale = Vector3.ONE * 0.25
+			#print("[intercepted] ", hit_location)
 			break
-		else:
-			current_location += motion
+		current_location = next_position
+	hit_location.visible = true
 	bobber.transform = original_transform
-	aim_location.global_position = new_aim_location
+	player.player_controller.aim_location.global_position = new_aim_location

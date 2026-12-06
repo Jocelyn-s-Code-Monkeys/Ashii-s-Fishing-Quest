@@ -3,6 +3,8 @@ class_name Bobber extends RigidBody3D
 @export var fish_on_hook_notification : Label3D
 @export var hooked_on_grace_period : Timer
 @export var should_freeze : bool = false
+@export var ray_cast : RayCast3D
+@export var shape_cast : ShapeCast3D
 
 signal toggle_active(active : bool)
 signal fish_bit_bobber(caught : bool)
@@ -13,6 +15,7 @@ var near_ground : bool = false
 func _ready() -> void:
 	body_entered.connect(_bobber_hit)
 	fish_on_hook_notification.visible = false
+	hooked_on_grace_period.timeout.connect(_timeout)
 
 
 func hit_water() -> void:
@@ -53,8 +56,15 @@ func _bobber_hit(body: Node) -> void:
 		#if we hit a spawnable
 		if other_layer & 4:
 			hooked_on_grace_period.start(randf_range(4, 10))
+			#TODO make fish swim around bobber and play animation + sound for splashing
 			fish_bit_bobber.emit(true)
 	_stop_moving_bobber()
+
+
+#TODO dont reel in automatically when a fish breaks off hook we need something to happen though here
+#presumably the fish would swim away and bobber would stay.
+func _timeout() -> void:
+	fish_bit_bobber.emit(false)
 
 
 func _stop_moving_bobber() -> void:

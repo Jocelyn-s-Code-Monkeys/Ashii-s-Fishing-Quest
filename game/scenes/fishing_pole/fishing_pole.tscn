@@ -33,7 +33,7 @@ bottom_radius = 0.035
 height = 0.02
 radial_segments = 16
 
-[node name="FishingPole" type="Node3D" unique_id=748185126 node_paths=PackedStringArray("bobber", "line", "fishing_line_start", "bobber_marker", "bobber_start_position", "audio_player")]
+[node name="FishingPole" type="Node3D" unique_id=748185126 node_paths=PackedStringArray("bobber", "line", "fishing_line_start", "bobber_marker", "bobber_start_position", "hit_location", "aiming_timer", "audio_player")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.1, 0)
 script = ExtResource("1_ghk1x")
 item_resource = ExtResource("2_fno7m")
@@ -42,6 +42,8 @@ line = NodePath("FishingLine")
 fishing_line_start = NodePath("FishingLineStart")
 bobber_marker = NodePath("Bobber/BobberMarker")
 bobber_start_position = NodePath("BobberStartPosition")
+hit_location = NodePath("ActualHitLocation")
+aiming_timer = NodePath("SwapToAimCameraTimer")
 audio_player = NodePath("AudioStreamPlayer")
 
 [node name="BobberStartPosition" type="Marker3D" parent="." unique_id=666888222]
@@ -79,8 +81,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 2, 0)
 [node name="ActualHitLocation" parent="." unique_id=170629679 instance=ExtResource("4_tregw")]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
 top_level = true
-visible = false
 
-[node name="AimLocation" type="Marker3D" parent="." unique_id=1917850791]
+[node name="SwapToAimCameraTimer" type="Timer" parent="." unique_id=347997333]
 
 [editable path="Bobber"]

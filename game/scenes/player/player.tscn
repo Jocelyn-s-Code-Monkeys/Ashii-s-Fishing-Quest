@@ -222,7 +222,7 @@ node_connections = [&"output", 0, &"UpperBodyAttack", &"UpperBodyAttack", 0, &"L
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_vi406"]
 
-[node name="Player" type="CharacterBody3D" unique_id=422766350 node_paths=PackedStringArray("first_person_cam", "third_person_cam", "third_person_pivot", "visuals", "animation_tree", "animation_player", "interact_label", "fishing_label", "super_jump_label", "super_jump_bar", "active_camera", "shapeColl", "left_hand_socket", "right_hand_socket", "left_hand_spawner", "right_hand_spawner") groups=["Player"]]
+[node name="Player" type="CharacterBody3D" unique_id=422766350 node_paths=PackedStringArray("first_person_cam", "third_person_cam", "third_person_pivot", "visuals", "animation_tree", "animation_player", "interact_label", "fishing_label", "super_jump_label", "super_jump_bar", "aim_location", "active_camera", "shapeColl", "left_hand_socket", "right_hand_socket", "left_hand_spawner", "right_hand_spawner") groups=["Player"]]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_vi406")
@@ -236,6 +236,7 @@ interact_label = NodePath("InteractionLabel")
 fishing_label = NodePath("FishingLabel")
 super_jump_label = NodePath("SuperJumpLabel")
 super_jump_bar = NodePath("SuperJumpBar")
+aim_location = NodePath("Visuals/AimLocation")
 active_camera = NodePath("SpringArmPivot/ThirdPersonCam")
 shapeColl = NodePath("CollisionShape3D")
 left_hand_socket = NodePath("Visuals/catgirl-godot/Armature/GeneralSkeleton/Armature_Skeleton3D#LeftHandSocket")
@@ -262,16 +263,16 @@ min_vertical_angle = -1.3089969389957472
 
 [node name="catgirl-godot" parent="Visuals" unique_id=148263498 instance=ExtResource("4_75vfm")]
 
-[node name="GeneralSkeleton" parent="Visuals/catgirl-godot/Armature" parent_id_path=PackedInt32Array(148263498, 2010392501) index="0" unique_id=2026199247]
-bones/0/position = Vector3(0.0016574647, 0.71815574, -0.0727869)
-bones/0/rotation = Quaternion(-0.03454492, -0.11594427, -0.004034964, 0.99264663)
-bones/8/rotation = Quaternion(0.046225414, 0.00010855509, 0.00013030716, 0.9989311)
-bones/13/rotation = Quaternion(0.13829249, 0.00032474936, 0.00038972887, 0.9903914)
-bones/14/rotation = Quaternion(-0.09235458, -0.00021686625, -0.00026028007, 0.9957262)
-bones/15/rotation = Quaternion(0.04442436, 0.09539943, 0.0111691775, 0.99438465)
-bones/53/rotation = Quaternion(0.5032726, 0.5210958, 0.5312126, -0.43930513)
-bones/54/rotation = Quaternion(-0.012205795, 0.82580495, -0.5637411, 0.009655927)
-bones/56/rotation = Quaternion(0.15836309, -0.6888696, 0.16961333, 0.68673956)
+[node name="GeneralSkeleton" parent="Visuals/catgirl-godot/Armature" parent_id_path=PackedInt32Array(148263498, 277915924) index="0" unique_id=1209320402]
+bones/0/position = Vector3(0.0043070745, 0.7247892, -0.07142531)
+bones/0/rotation = Quaternion(-0.047136527, -0.115883745, -0.005505705, 0.9921285)
+bones/8/rotation = Quaternion(0.045324545, 0.00010802045, 0.0001306396, 0.9989723)
+bones/13/rotation = Quaternion(0.13558532, 0.00032330255, 0.00039092958, 0.99076563)
+bones/14/rotation = Quaternion(-0.09054537, -0.00021588014, -0.00026104582, 0.9958923)
+bones/15/rotation = Quaternion(0.07581698, 0.09567497, 0.008497971, 0.99248475)
+bones/53/rotation = Quaternion(0.48799306, 0.5264427, 0.52654153, -0.45549408)
+bones/54/rotation = Quaternion(-0.061325, 0.8178182, -0.572116, 0.009799316)
+bones/56/rotation = Quaternion(0.18737076, -0.6522587, 0.18098441, 0.7118255)
 bones/57/rotation = Quaternion(0.09913024, 0.70686626, 0.0629003, 0.69753635)
 bones/58/rotation = Quaternion(0.6295969, -4.0978193e-08, -4.61936e-06, 0.77692205)
 bones/59/rotation = Quaternion(0.62334186, 2.9802322e-08, -4.261732e-06, 0.78194946)
@@ -288,9 +289,9 @@ bones/69/rotation = Quaternion(0.6228982, -0.023505477, -4.5001498e-06, 0.781949
 bones/70/rotation = Quaternion(-0.123819165, 0.7195233, 0.2018354, 0.65285325)
 bones/71/rotation = Quaternion(0.18180694, 0.11012423, 0.060063303, 0.9753006)
 bones/72/rotation = Quaternion(0.5994299, 0.27396563, 0.19463211, 0.7264606)
-bones/73/rotation = Quaternion(0.55521387, -0.47087783, -0.47768694, -0.49175888)
-bones/74/rotation = Quaternion(0.064278916, 0.8205257, -0.56790084, -0.009727053)
-bones/76/rotation = Quaternion(0.28786296, 0.55741936, -0.21073008, 0.7496742)
+bones/73/rotation = Quaternion(0.5402234, -0.47437742, -0.47480148, -0.50763005)
+bones/74/rotation = Quaternion(0.0914213, 0.8250556, -0.55752504, -0.009549333)
+bones/76/rotation = Quaternion(0.2925406, 0.54146844, -0.20437403, 0.7612248)
 bones/77/rotation = Quaternion(0.12024976, -0.69903094, -0.056890074, 0.702609)
 bones/78/rotation = Quaternion(0.6295971, 3.7252903e-08, 4.172325e-06, 0.7769218)
 bones/79/rotation = Quaternion(0.62334144, 1.825392e-07, 4.470348e-06, 0.7819497)
@@ -307,39 +308,40 @@ bones/89/rotation = Quaternion(0.6228987, 0.02350526, 4.1723247e-06, 0.7819493)
 bones/90/rotation = Quaternion(-0.12381923, -0.7195234, -0.2018356, 0.6528533)
 bones/91/rotation = Quaternion(0.18180703, -0.11012423, -0.060063303, 0.97530067)
 bones/92/rotation = Quaternion(0.5994302, -0.2739653, -0.19463223, 0.7264605)
-bones/102/rotation = Quaternion(-0.00083739735, 0.15974991, 0.9798706, -0.11972045)
-bones/103/rotation = Quaternion(0.021535223, 0.97384024, -0.1978466, 0.10967299)
-bones/105/rotation = Quaternion(-0.09633029, 0.71417165, -0.69327724, 0.0067882696)
+bones/102/rotation = Quaternion(-0.00077947066, 0.122044116, 0.98624855, -0.111438364)
+bones/103/rotation = Quaternion(0.016403306, 0.9821634, -0.14958945, 0.11273402)
+bones/105/rotation = Quaternion(-0.09464971, 0.7287676, -0.67816013, 0.006181722)
 bones/106/rotation = Quaternion(4.2923723e-08, 1, 5.9604645e-08, 2.568838e-08)
-bones/107/rotation = Quaternion(0.000978045, -0.07054785, 0.98765886, 0.13982859)
-bones/108/rotation = Quaternion(-0.05464578, 0.9222752, -0.14987572, -0.35207918)
-bones/110/rotation = Quaternion(0.17069495, 0.6186275, -0.7669124, 0.0029631108)
+bones/107/rotation = Quaternion(0.00080917415, -0.110591196, 0.98710966, 0.115686975)
+bones/108/rotation = Quaternion(-0.028955244, 0.928944, -0.08131906, -0.3600167)
+bones/110/rotation = Quaternion(0.17163537, 0.6465246, -0.7433304, -0.0026888254)
 bones/111/rotation = Quaternion(-8.1927055e-08, 1, 2.9802322e-08, -8.602239e-09)
 
-[node name="geo_body" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="0" unique_id=38167378]
+[node name="geo_body" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="0" unique_id=583196029]
 surface_material_override/0 = ExtResource("4_je7p5")
 
-[node name="geo_body_head" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="1" unique_id=2036337086]
+[node name="geo_body_head" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="1" unique_id=1252754101]
 surface_material_override/0 = ExtResource("5_fm80t")
 script = ExtResource("4_qek5x")
 
-[node name="geo_bottoms_bell" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="2" unique_id=628031784]
+[node name="geo_bottoms_bell" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="2" unique_id=1434965623]
 surface_material_override/0 = ExtResource("7_myrg7")
 
-[node name="geo_top_tank" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="3" unique_id=24252221]
+[node name="geo_top_tank" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="3" unique_id=1880888323]
 surface_material_override/0 = ExtResource("8_kvlxm")
 
 [node name="HeadAttachment" type="BoneAttachment3D" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="4" unique_id=1911839400]
+transform = Transform3D(0.99780613, -0.057272047, -0.033205956, 0.048046142, 0.9715442, -0.23193395, 0.045544326, 0.22982971, 0.97216463, -0.00029035704, 1.3644407, -0.053198237)
 bone_name = "Head"
 bone_idx = 15
 
 [node name="catgirl_hair_medium" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton/HeadAttachment" unique_id=304994841 instance=ExtResource("5_qek5x")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
 
-[node name="geo_hair" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton/HeadAttachment/catgirl_hair_medium/catgirl-godot-hair-medium/Armature_Hair/Skeleton3D" parent_id_path=PackedInt32Array(304994841, 1519812272, 395324526) index="0" unique_id=700976078]
+[node name="geo_hair" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton/HeadAttachment/catgirl_hair_medium/catgirl-godot-hair-medium/Armature_Hair/Skeleton3D" parent_id_path=PackedInt32Array(304994841, 1519812272, 1620923342) index="0" unique_id=1737190958]
 surface_material_override/0 = ExtResource("9_ugbui")
 
-[node name="SpringBoneSimulator3D" type="SpringBoneSimulator3D" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton/HeadAttachment/catgirl_hair_medium/catgirl-godot-hair-medium/Armature_Hair/Skeleton3D" parent_id_path=PackedInt32Array(304994841, 1519812272, 395324526) index="1" unique_id=1347265175]
+[node name="SpringBoneSimulator3D" type="SpringBoneSimulator3D" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton/HeadAttachment/catgirl_hair_medium/catgirl-godot-hair-medium/Armature_Hair/Skeleton3D" parent_id_path=PackedInt32Array(304994841, 1519812272, 1620923342) index="1" unique_id=1347265175]
 setting_count = 8
 settings/0/root_bone_name = "hair.head.001"
 settings/0/root_bone = 7
@@ -537,7 +539,7 @@ settings/7/enable_all_child_collisions = true
 settings/7/exclude_collision_count = 0
 
 [node name="SpringBoneCollisionCapsule3D" type="SpringBoneCollisionCapsule3D" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton/HeadAttachment/catgirl_hair_medium/catgirl-godot-hair-medium/Armature_Hair/Skeleton3D/SpringBoneSimulator3D" unique_id=1649828265]
-transform = Transform3D(0.99999994, 7.450581e-09, 2.4586916e-07, 6.519258e-09, 1, 7.4505806e-08, -2.3841858e-07, -5.9604645e-08, 0.9999999, -7.450581e-09, 0.17999995, 2.9802322e-08)
+transform = Transform3D(0.99999994, -1.8626451e-09, 2.3841858e-07, -2.7939677e-09, 0.9999998, 5.9604645e-08, -2.3841858e-07, -5.9604645e-08, 0.99999976, 7.450581e-09, 0.17999995, -2.9802322e-08)
 bone_name = "hair.head"
 bone = 0
 position_offset = Vector3(0, 0.18, 0)
@@ -591,13 +593,22 @@ settings/0/joints/8/bone = 101
 settings/0/enable_all_child_collisions = true
 settings/0/exclude_collision_count = 0
 
-[node name="geo_uw_bottoms" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="8" unique_id=1568704270]
+[node name="Armature_Skeleton3D#LeftHandSocket" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="6" unique_id=1173134785]
+transform = Transform3D(0.48076752, 0.028950475, -0.87637025, -0.39321363, -0.88620746, -0.24498837, -0.78373843, 0.4623832, -0.414676, 0.25957626, 0.8367875, -0.037973292)
+
+[node name="Armature_Skeleton3D#RightHandSocket" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="7" unique_id=345038401]
+transform = Transform3D(0.078971945, -0.15542363, 0.9846861, 0.4884339, -0.8550494, -0.17413406, 0.86901987, 0.4947058, 0.008389281, -0.20914514, 0.85412955, -0.18264183)
+
+[node name="geo_uw_bottoms" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="8" unique_id=1247218411]
 visible = false
 surface_material_override/0 = ExtResource("7_gx1jg")
 
-[node name="geo_uw_top" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="9" unique_id=1585099876]
+[node name="geo_uw_top" parent="Visuals/catgirl-godot/Armature/GeneralSkeleton" index="9" unique_id=474227409]
 visible = false
 surface_material_override/0 = ExtResource("7_gx1jg")
+
+[node name="AimLocation" type="Marker3D" parent="Visuals" unique_id=1065350181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1470599140]
 root_node = NodePath("../Visuals/catgirl-godot")
@@ -612,7 +623,6 @@ parameters/Locomotion/conditions/landing_done = false
 parameters/Locomotion/Jump_Land/TimeScale/scale = 1.0
 parameters/Locomotion/Jump_Start/TimeScale/scale = 1.0
 parameters/Locomotion/Locomotion/blend_position = 0.0
-parameters/Locomotion/Locomotion/observer = null
 parameters/Locomotion/Punch_Heavy/TimeScale/scale = 1.0
 parameters/Attacks/Punch_Heavy/TimeScale/scale = 2.0
 parameters/Attacks/Punch_Light/TimeScale/scale = 2.0
@@ -620,7 +630,6 @@ parameters/Attacks/Spell_Shoot/TimeScale/scale = 2.0
 parameters/UpperBodyAttack/active = false
 parameters/UpperBodyAttack/internal_active = false
 parameters/UpperBodyAttack/request = 0
-parameters/UpperBodyAttack/observer = null
 
 [node name="SpringArmPivot" type="Node3D" parent="." unique_id=31687973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5553305, 0)

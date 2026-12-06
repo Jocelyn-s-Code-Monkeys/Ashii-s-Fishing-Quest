@@ -13,7 +13,7 @@ height = 0.2
 [sub_resource type="SphereShape3D" id="SphereShape3D_ghk1x"]
 radius = 0.1
 
-[node name="Bobber" type="RigidBody3D" unique_id=627972332 node_paths=PackedStringArray("fish_on_hook_notification", "hooked_on_grace_period")]
+[node name="Bobber" type="RigidBody3D" unique_id=627972332 node_paths=PackedStringArray("fish_on_hook_notification", "hooked_on_grace_period", "ray_cast", "shape_cast")]
 collision_layer = 16
 collision_mask = 9
 freeze = true
@@ -22,6 +22,8 @@ max_contacts_reported = 1
 script = ExtResource("1_whajs")
 fish_on_hook_notification = NodePath("MeshInstance3D/Label3D")
 hooked_on_grace_period = NodePath("GracePeriod")
+ray_cast = NodePath("RayCast3D")
+shape_cast = NodePath("ShapeCast3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1695946744]
 mesh = SubResource("SphereMesh_xa1ir")
@@ -42,3 +44,14 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
 
 [node name="GracePeriod" type="Timer" parent="." unique_id=1971873308]
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1646553974]
+collision_mask = 15
+hit_back_faces = false
+collide_with_areas = true
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="." unique_id=1673241763]
+enabled = false
+shape = SubResource("SphereShape3D_ghk1x")
+collision_mask = 31
+collide_with_areas = true

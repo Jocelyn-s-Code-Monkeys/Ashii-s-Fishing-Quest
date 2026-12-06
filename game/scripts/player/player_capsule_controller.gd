@@ -15,6 +15,7 @@ signal active_camera_changed(camera: Camera3D)
 @export var fishing_label: Label
 @export var super_jump_label: Label
 @export var super_jump_bar: ProgressBar
+@export var aim_location : Marker3D
 var _old_camera : Camera3D
 @export var active_camera: Camera3D:
 	set(camera):

@@ -41,28 +41,37 @@ visibility_update_mode = 1
 [node name="Ashii" parent="." unique_id=422766350 node_paths=PackedStringArray("player_metadata") instance=ExtResource("1_vefth")]
 player_metadata = NodePath("..")
 
-[node name="GeneralSkeleton" parent="Ashii/Visuals/catgirl-godot/Armature" parent_id_path=PackedInt32Array(422766350, 148263498, 2010392501) index="0" unique_id=2026199247]
-bones/0/position = Vector3(-4.2842865e-05, 0.7196308, -0.07211628)
-bones/0/rotation = Quaternion(-0.040692333, -0.11591706, -0.004752988, 0.99241364)
-bones/8/rotation = Quaternion(0.043880288, 0.00010723215, 0.00013119193, 0.99903685)
-bones/13/rotation = Quaternion(0.13015713, 0.0003203593, 0.00039313154, 0.99149334)
-bones/14/rotation = Quaternion(-0.08690845, -0.00021391829, -0.00026255043, 0.99621624)
-bones/15/rotation = Quaternion(0.047522545, 0.09531085, 0.011914689, 0.99424124)
-bones/53/rotation = Quaternion(0.4997938, 0.52234685, 0.53016734, -0.44303793)
-bones/54/rotation = Quaternion(-0.023430476, 0.8239058, -0.56615925, 0.00969735)
-bones/56/rotation = Quaternion(0.15873107, -0.68213797, 0.16637942, 0.6941255)
-bones/73/rotation = Quaternion(0.5518013, -0.47170103, -0.4770465, -0.49541926)
-bones/74/rotation = Quaternion(0.07474138, 0.82226115, -0.5640985, -0.009662121)
-bones/76/rotation = Quaternion(0.2896974, 0.55124605, -0.2082696, 0.75420624)
-bones/102/rotation = Quaternion(-0.0008331589, 0.14607416, 0.9820759, -0.119116515)
-bones/103/rotation = Quaternion(0.020095026, 0.97639906, -0.18463667, 0.11022972)
-bones/105/rotation = Quaternion(-0.09737396, 0.7176695, -0.6895009, 0.0075740414)
-bones/107/rotation = Quaternion(0.00093280536, -0.08297649, 0.98758733, 0.13336226)
-bones/108/rotation = Quaternion(-0.049466994, 0.9241135, -0.13595547, -0.35367152)
-bones/110/rotation = Quaternion(0.17035161, 0.6233257, -0.7631766, 0.002627679)
+[node name="GeneralSkeleton" parent="Ashii/Visuals/catgirl-godot/Armature" parent_id_path=PackedInt32Array(422766350, 148263498, 277915924) index="0" unique_id=1209320402]
+bones/0/position = Vector3(0.004092479, 0.7240188, -0.07129404)
+bones/0/rotation = Quaternion(-0.04692694, -0.115884915, -0.0054812264, 0.9921384)
+bones/8/rotation = Quaternion(0.043367386, 0.00010696049, 0.00013142815, 0.9990592)
+bones/13/rotation = Quaternion(0.12971097, 0.0003201075, 0.00039330995, 0.9915517)
+bones/14/rotation = Quaternion(-0.08660979, -0.000213749, -0.00026263474, 0.9962423)
+bones/15/rotation = Quaternion(0.070596784, 0.09555587, 0.009755551, 0.9928696)
+bones/53/rotation = Quaternion(0.48976433, 0.5258422, 0.5270935, -0.4536445)
+bones/54/rotation = Quaternion(-0.05504752, 0.8187919, -0.5713614, 0.00978643)
+bones/56/rotation = Quaternion(0.17984058, -0.6579917, 0.17619923, 0.7096887)
+bones/73/rotation = Quaternion(0.54196143, -0.47398686, -0.4751454, -0.50581723)
+bones/74/rotation = Quaternion(0.09311361, 0.8253408, -0.5568227, -0.009537273)
+bones/76/rotation = Quaternion(0.29257983, 0.54133165, -0.20431948, 0.7613217)
+bones/102/rotation = Quaternion(-0.00078522775, 0.123573676, 0.98596466, -0.112262145)
+bones/103/rotation = Quaternion(0.017048715, 0.98126316, -0.15561537, 0.11232069)
+bones/105/rotation = Quaternion(-0.094906405, 0.7270218, -0.67999697, 0.0060093002)
+bones/107/rotation = Quaternion(0.0008303717, -0.10848392, 0.9869838, 0.118717216)
+bones/108/rotation = Quaternion(-0.032163717, 0.92845976, -0.08980979, -0.35897398)
+bones/110/rotation = Quaternion(0.17175728, 0.6432146, -0.7461707, -0.0019763946)
+
+[node name="HeadAttachment" parent="Ashii/Visuals/catgirl-godot/Armature/GeneralSkeleton" index="4" unique_id=1911839400]
+transform = Transform3D(0.9978012, -0.056753132, -0.03423269, 0.048130713, 0.97555137, -0.21443614, 0.045565665, 0.21231699, 0.9761379, 0.0003891706, 1.3639244, -0.056856286)
 
 [node name="SpringBoneCollisionCapsule3D" parent="Ashii/Visuals/catgirl-godot/Armature/GeneralSkeleton/HeadAttachment/catgirl_hair_medium/catgirl-godot-hair-medium/Armature_Hair/Skeleton3D/SpringBoneSimulator3D" parent_id_path=PackedInt32Array(422766350, 1347265175) index="0" unique_id=1649828265]
-transform = Transform3D(1, 9.313226e-10, 2.4214387e-07, 2.7939677e-09, 0.99999994, 7.4505806e-08, -2.4214387e-07, -8.940697e-08, 0.99999994, -3.7252903e-09, 0.18000007, -2.9802322e-08)
+transform = Transform3D(1.0000001, 9.313226e-10, 2.4214387e-07, 6.519258e-09, 0.99999994, 7.4505806e-08, -2.3841858e-07, -7.4505806e-08, 0.99999994, -7.450581e-09, 0.17999995, 0)
+
+[node name="Armature_Skeleton3D#LeftHandSocket" parent="Ashii/Visuals/catgirl-godot/Armature/GeneralSkeleton" index="6" unique_id=1173134785]
+transform = Transform3D(0.47473508, 0.030430406, -0.8796025, -0.40327424, -0.88079715, -0.2481252, -0.782302, 0.4725148, -0.40587366, 0.25797915, 0.83388466, -0.032670207)
+
+[node name="Armature_Skeleton3D#RightHandSocket" parent="Ashii/Visuals/catgirl-godot/Armature/GeneralSkeleton" index="7" unique_id=345038401]
+transform = Transform3D(0.0770132, -0.15812527, 0.98441124, 0.50226426, -0.8467574, -0.17530753, 0.86127806, 0.5079354, 0.0142093105, -0.20903963, 0.8516759, -0.17914334)
 
 [editable path="Ashii"]
 [editable path="Ashii/Visuals/catgirl-godot"]
