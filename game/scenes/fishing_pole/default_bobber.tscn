@@ -16,6 +16,7 @@ radius = 0.1
 [node name="Bobber" type="RigidBody3D" unique_id=627972332 node_paths=PackedStringArray("fish_on_hook_notification", "hooked_on_grace_period", "ray_cast", "shape_cast", "mesh")]
 collision_layer = 16
 collision_mask = 9
+lock_rotation = true
 freeze = true
 contact_monitor = true
 max_contacts_reported = 1
