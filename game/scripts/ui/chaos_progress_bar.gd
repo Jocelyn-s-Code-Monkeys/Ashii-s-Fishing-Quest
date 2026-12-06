@@ -1,5 +1,6 @@
 extends ProgressBar
 
+class_name ChaosProgressBar
 # ----UI----
 @export var chaos_label : Label
 

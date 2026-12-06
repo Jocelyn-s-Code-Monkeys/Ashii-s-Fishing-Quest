@@ -4,6 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://cwk7awyll3irq" path="res://scenes/steam_lobby_stuff/lobby_host_generation.tscn" id="3_75lsc"]
 [ext_resource type="PackedScene" uid="uid://bjbwywy424ihg" path="res://scenes/player/player_sync.tscn" id="3_dqjaf"]
 [ext_resource type="PackedScene" uid="uid://dijfr0d4tmgks" path="res://scenes/steam_lobby_stuff/lobby_search_screen.tscn" id="4_jxa7w"]
+[ext_resource type="Script" uid="uid://b6kw422jgt32k" path="res://scripts/ui/animation/bg_fill_ease_in.gd" id="5_0a7sk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n111s"]
+bg_color = Color(0.43405953, 8.139512e-05, 0.049701735, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xokkp"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_jq0hu"]
+color = Color(0.5568628, 0.99607843, 0.84705883, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x74do"]
 
 [node name="LobbyManager" type="Control" unique_id=1925178178 node_paths=PackedStringArray("singleplayer_button", "host_button", "join_button", "exit_button", "starting_screen_ui", "audio_player")]
 layout_mode = 3
@@ -13,10 +24,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_n111s")
-singleplayer_button = NodePath("Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/SinglePlayerButton")
-host_button = NodePath("Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/HostLobbyButton")
-join_button = NodePath("Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/JoinLobbyButton")
-exit_button = NodePath("Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/ExitButton")
+singleplayer_button = NodePath("Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer/Control/ProgressBar/SinglePlayerButton")
+host_button = NodePath("Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer/Control2/ProgressBar/HostLobbyButton")
+join_button = NodePath("Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer/Control3/ProgressBar/JoinLobbyButton")
+exit_button = NodePath("Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer/Control4/ProgressBar/ExitButton")
 starting_screen_ui = NodePath("Control")
 player_scene = ExtResource("3_dqjaf")
 audio_player = NodePath("SFX")
@@ -70,25 +81,254 @@ custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 
 [node name="HBoxOptions" type="HBoxContainer" parent="Control/AllowAnchorsBcGodotSucks/VBox" unique_id=179152145]
+visible = false
 layout_mode = 2
-theme_override_constants/separation = 50
+theme_override_constants/separation = 500
 alignment = 1
 
-[node name="SinglePlayerButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions" unique_id=1307697209]
+[node name="Control" type="Control" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions" unique_id=707669543]
 layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/Control" unique_id=1433981361]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_right = 107.0
+offset_bottom = 15.5
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_n111s")
+value = 100.0
+show_percentage = false
+
+[node name="SinglePlayerButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/Control/ProgressBar" unique_id=1307697209]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "Single Player"
+flat = true
+alignment = 0
 
-[node name="HostLobbyButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions" unique_id=300629117]
+[node name="Control2" type="Control" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions" unique_id=775963075]
 layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/Control2" unique_id=1531798589]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_right = 107.0
+offset_bottom = 15.5
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_n111s")
+value = 100.0
+show_percentage = false
+
+[node name="HostLobbyButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/Control2/ProgressBar" unique_id=300629117]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "Host Lobby"
+flat = true
 
-[node name="JoinLobbyButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions" unique_id=1094474101]
+[node name="Control3" type="Control" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions" unique_id=68940933]
 layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/Control3" unique_id=609157835]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_right = 107.0
+offset_bottom = 15.5
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_n111s")
+value = 100.0
+show_percentage = false
+
+[node name="JoinLobbyButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/Control3/ProgressBar" unique_id=1094474101]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "Join Lobby"
+flat = true
 
-[node name="ExitButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions" unique_id=1172290688]
+[node name="Control4" type="Control" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions" unique_id=210628714]
 layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/Control4" unique_id=984632480]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_right = 107.0
+offset_bottom = 15.5
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_n111s")
+value = 100.0
+show_percentage = false
+
+[node name="ExitButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/HBoxOptions/Control4/ProgressBar" unique_id=1172290688]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "Exit"
+flat = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/AllowAnchorsBcGodotSucks/VBox" unique_id=2054191452]
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_position = Vector2(-53, 0)
+theme_override_constants/separation = 75
+
+[node name="Control" type="Control" parent="Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer" unique_id=2069308578]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer/Control" unique_id=1794308234]
+layout_mode = 1
+offset_left = -50.0
+offset_right = 57.0
+offset_bottom = 31.0
+scale = Vector2(1, -1)
+pivot_offset = Vector2(0, 15)
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxEmpty_xokkp")
+theme_override_styles/fill = SubResource("StyleBoxLine_jq0hu")
+show_percentage = false
+
+[node name="SinglePlayerButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer/Control/ProgressBar" unique_id=1456431984 node_paths=PackedStringArray("progress_bar")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, -1)
+pivot_offset = Vector2(0, 15)
+text = "Single Player"
+flat = true
+alignment = 0
+script = ExtResource("5_0a7sk")
+progress_bar = NodePath("..")
+
+[node name="Control2" type="Control" parent="Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer" unique_id=1244787949]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer/Control2" unique_id=1683561755]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_right = 57.0
+offset_bottom = 31.0
+grow_vertical = 2
+scale = Vector2(1, -1)
+pivot_offset = Vector2(53.5, 15)
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxEmpty_x74do")
+theme_override_styles/fill = SubResource("StyleBoxLine_jq0hu")
+show_percentage = false
+
+[node name="HostLobbyButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer/Control2/ProgressBar" unique_id=1740990498 node_paths=PackedStringArray("progress_bar")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, -1)
+pivot_offset = Vector2(53, 15)
+text = "Host Lobby"
+flat = true
+script = ExtResource("5_0a7sk")
+progress_bar = NodePath("..")
+
+[node name="Control3" type="Control" parent="Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer" unique_id=680976497]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer/Control3" unique_id=1141307515]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_right = 57.0
+offset_bottom = 31.0
+grow_vertical = 2
+scale = Vector2(1, -1)
+pivot_offset = Vector2(53.5, 15)
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxEmpty_xokkp")
+theme_override_styles/fill = SubResource("StyleBoxLine_jq0hu")
+show_percentage = false
+
+[node name="JoinLobbyButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer/Control3/ProgressBar" unique_id=2034777484 node_paths=PackedStringArray("progress_bar")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, -1)
+pivot_offset = Vector2(53, 15)
+text = "Join Lobby"
+flat = true
+script = ExtResource("5_0a7sk")
+progress_bar = NodePath("..")
+
+[node name="Control4" type="Control" parent="Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer" unique_id=588094616]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer/Control4" unique_id=841838374]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_right = 57.0
+offset_bottom = 31.0
+grow_vertical = 2
+scale = Vector2(1, -1)
+pivot_offset = Vector2(53.5, 15)
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxEmpty_xokkp")
+theme_override_styles/fill = SubResource("StyleBoxLine_jq0hu")
+show_percentage = false
+
+[node name="ExitButton" type="Button" parent="Control/AllowAnchorsBcGodotSucks/VBox/VBoxContainer/Control4/ProgressBar" unique_id=681649701 node_paths=PackedStringArray("progress_bar")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, -1)
+pivot_offset = Vector2(53, 15)
+text = "Exit"
+flat = true
+script = ExtResource("5_0a7sk")
+progress_bar = NodePath("..")
 
 [node name="SFX" type="AudioStreamPlayer" parent="." unique_id=1157995392]
 volume_db = -8.0

@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://cd4a6lf1xe5jp" path="res://scripts/weather/weather_manager.gd" id="3_hxu8e"]
 [ext_resource type="Script" uid="uid://dek1mvhhnw5d4" path="res://scripts/ui/menus/ui_manager.gd" id="3_necax"]
 [ext_resource type="Environment" uid="uid://0x4j6mofq72x" path="res://resources/world_environment.tres" id="4_a8run"]
-[ext_resource type="Script" uid="uid://cxuw7fmjocexn" path="res://scripts/ui/progress_bar.gd" id="4_i7in8"]
+[ext_resource type="Script" uid="uid://cxuw7fmjocexn" path="res://scripts/ui/chaos_progress_bar.gd" id="4_i7in8"]
 [ext_resource type="Resource" uid="uid://cxdu4jyq8tikp" path="res://resources/weather/clear.tres" id="4_nvumn"]
 [ext_resource type="Script" uid="uid://dq7rc5f0fftqi" path="res://scenes/main/speed_tracker.gd" id="5_6llfj"]
 [ext_resource type="Resource" uid="uid://c8vke606olrn" path="res://resources/weather/cloudy.tres" id="5_ou6is"]
