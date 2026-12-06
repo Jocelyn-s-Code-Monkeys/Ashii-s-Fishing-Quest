@@ -132,6 +132,8 @@ func _update_aim():
 
 func _swap_to_aiming_camera() -> void:
 	var player := LobbyManager.instance.get_player_from_peer_id(multiplayer.get_unique_id())
+	if player.player_controller.active_camera == null:
+		await player.player_controller.active_camera_changed
 	old_camera = player.player_controller.active_camera
 	player.player_controller.active_camera = player.player_controller.first_person_cam
 	should_update_aim = true
@@ -157,6 +159,7 @@ func _on_player_attempt_cast(peer_id : int) -> void:
 	bobber.top_level = true
 	bobber.set_physics_process(true)
 	bobber.linear_velocity = starting_velocity
+	hit_location.visible = false
 	
 	# fishing_line.show()
 	print_rich("[color=yellow][b]Trying to cast bobber!", starting_velocity)
