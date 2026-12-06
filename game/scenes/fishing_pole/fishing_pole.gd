@@ -103,6 +103,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("cast", false):
 		##if we just threw it we should attempt to pull it back in if it is out.
 		aiming_timer.start(0.5)
+		reel_in.rpc_id(1, multiplayer.get_unique_id())
 
 	elif event.is_action_released("cast"):
 		aiming_timer.stop()
@@ -143,24 +144,27 @@ func _swap_camera_back() -> void:
 
 @rpc("reliable", "any_peer", "call_local")
 func _on_player_attempt_cast(peer_id : int) -> void:
-	var player := LobbyManager.instance.get_player_from_peer_id(peer_id)
-	if bobber_cast:
-		reel_in(player)
+	if reel_in(peer_id):
 		return
-
+	
+	var player := LobbyManager.instance.get_player_from_peer_id(peer_id)
 	bobber_cast = true
-	print_rich("[color=yellow][b]Trying to cast bobber!")
-	# fishing_line.show()
-
 	# Yeet that bobber
 	var starting_velocity : Vector3 = _cast_toward_aim_location(player.player_controller.aim_location.global_position)
 	bobber.freeze = false
 	bobber.top_level = true
 	bobber.set_physics_process(true)
 	bobber.linear_velocity = starting_velocity
+	
+	# fishing_line.show()
+	print_rich("[color=yellow][b]Trying to cast bobber!", starting_velocity)
 
 
-func reel_in(player : PlayerMetadata) -> void:
+@rpc("reliable", "any_peer", "call_local")
+func reel_in(peer_id : int) -> bool:
+	if not bobber_cast:
+		return false
+	var player := LobbyManager.instance.get_player_from_peer_id(peer_id)
 	if fish_currently_hooked:
 		## TODO, this needs to be replaced with a fish LUT
 		var its_a_fish_scene = preload("res://scenes/critters/rolly_polly_pollie.tscn")
@@ -172,6 +176,7 @@ func reel_in(player : PlayerMetadata) -> void:
 	bobber_cast = false
 	#hit_location.visible = false
 	bobber.reel_in_bobber(bobber_start_position.global_position)
+	return true
 
 @rpc("reliable", "call_local", "any_peer")
 func remove_from_server_control() -> void:

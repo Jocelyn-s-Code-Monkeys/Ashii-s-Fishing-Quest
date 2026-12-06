@@ -10,8 +10,6 @@ class_name Bobber extends RigidBody3D
 signal toggle_active(active : bool)
 signal fish_bit_bobber(caught : bool)
 
-var near_ground : bool = false
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	body_entered.connect(_bobber_hit)
@@ -66,7 +64,6 @@ func _bobber_hit(body: Node) -> void:
 #presumably the fish would swim away and bobber would stay.
 func _timeout() -> void:
 	fish_bit_bobber.emit(false)
-
 
 func _stop_moving_bobber() -> void:
 	linear_velocity = Vector3.ZERO
