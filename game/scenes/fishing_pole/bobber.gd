@@ -5,6 +5,7 @@ class_name Bobber extends RigidBody3D
 @export var should_freeze : bool = false
 @export var ray_cast : RayCast3D
 @export var shape_cast : ShapeCast3D
+@export var mesh : MeshInstance3D
 
 signal toggle_active(active : bool)
 signal fish_bit_bobber(caught : bool)

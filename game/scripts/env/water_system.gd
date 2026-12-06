@@ -84,6 +84,11 @@ func ocean_process(oceanIdx: int, delta: float) -> void:
 			aabb = body.mesh.get_aabb()
 			velocity = body.rig.linear_velocity
 			mass = body.rig.mass
+		elif obj is Bobber:
+			var bobber := obj as Bobber
+			aabb = bobber.mesh.get_aabb()
+			velocity = bobber.linear_velocity
+			mass = bobber.mass
 		else:
 			# Skip to next iter
 			continue
@@ -106,6 +111,9 @@ func ocean_process(oceanIdx: int, delta: float) -> void:
 			# Bouyant bodies need some more work
 			var body := obj as BuoyantBody
 			body.rig.linear_velocity += totalForceToAdd
+		elif obj is Bobber:
+			var bobber := obj as Bobber
+			bobber.linear_velocity += totalForceToAdd * 250
 
 
 func _physics_process(delta: float) -> void:

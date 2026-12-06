@@ -13,7 +13,7 @@ height = 0.2
 [sub_resource type="SphereShape3D" id="SphereShape3D_ghk1x"]
 radius = 0.1
 
-[node name="Bobber" type="RigidBody3D" unique_id=627972332 node_paths=PackedStringArray("fish_on_hook_notification", "hooked_on_grace_period", "ray_cast", "shape_cast")]
+[node name="Bobber" type="RigidBody3D" unique_id=627972332 node_paths=PackedStringArray("fish_on_hook_notification", "hooked_on_grace_period", "ray_cast", "shape_cast", "mesh")]
 collision_layer = 16
 collision_mask = 9
 freeze = true
@@ -24,6 +24,7 @@ fish_on_hook_notification = NodePath("MeshInstance3D/Label3D")
 hooked_on_grace_period = NodePath("GracePeriod")
 ray_cast = NodePath("RayCast3D")
 shape_cast = NodePath("ShapeCast3D")
+mesh = NodePath("MeshInstance3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1695946744]
 mesh = SubResource("SphereMesh_xa1ir")

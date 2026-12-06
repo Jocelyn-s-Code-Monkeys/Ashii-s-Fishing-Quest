@@ -97,11 +97,12 @@ func _on_player_hooked_fish(peer_id : int) -> void:
 	bobber.notify_fish_on_hook(player.player_controller.global_position)
 
 
+
+#TODO make it so we can interrupt this.
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("cast", false):
+		##if we just threw it we should attempt to pull it back in if it is out.
 		aiming_timer.start(0.5)
-		if bobber_cast:
-			_on_player_attempt_cast.rpc_id(1, multiplayer.get_unique_id())
 
 	elif event.is_action_released("cast"):
 		aiming_timer.stop()
@@ -183,7 +184,7 @@ func remove_from_server_control() -> void:
 ##assumes there is NO dampening
 func _cast_toward_aim_location(aim_location : Vector3) -> Vector3:
 	var starting_velocity : Vector3 = Vector3.ZERO
-	var gravity_scalar : float = bobber.gravity_scale
+	var gravity_scalar : float = bobber.gravity_scale * ProjectSettings.get_setting("physics/3d/default_gravity")
 	var difference := aim_location - bobber_start_position.global_position
 	var dx := Vector3(difference.x, 0, difference.z)
 	var horizontal_dist : float = dx.length()
@@ -215,11 +216,12 @@ func _on_attempt_to_move_aim(new_aim_location : Vector3) -> void:
 	var current_location := bobber_start_position.global_position
 	const TIME_STEP : float = 0.3
 	var MAX_STEPS : int = 300
+	var gravity_scalar : float = bobber.gravity_scale * ProjectSettings.get_setting("physics/3d/default_gravity")
 	#print("bobber location ", bobber.global_position, " vs player location ", player.player_controller.visuals.global_position)
 	#print("current_velocity ", current_velocity)
 	
 	for i in MAX_STEPS:
-		current_velocity.y -= bobber.gravity_scale * TIME_STEP
+		current_velocity.y -= gravity_scalar * TIME_STEP
 		var motion : Vector3 = current_velocity * TIME_STEP
 		var next_position := current_location + motion
 		
