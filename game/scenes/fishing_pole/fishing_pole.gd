@@ -36,7 +36,6 @@ func _ready() -> void:
 	starting_aim_location -= player.player_controller.visuals.global_basis.z * CASTING_SPEED
 	player.player_controller.aim_location.global_position = starting_aim_location
 	hit_location.global_position = starting_aim_location
-	hit_location.visible = true
 
 
 func _process(_delta: float) -> void:
