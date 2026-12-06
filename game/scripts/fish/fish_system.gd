@@ -16,6 +16,7 @@ class FishInfo:
 	var detectRange = 5
 	var dashTimer: float = 0.0
 	var dashCooldown: float = 0.0
+	var in_water : bool = false
 
 
 const FISH_COLL_LAYER := 2
@@ -34,6 +35,7 @@ const FISH_COLL_LAYER := 2
 @export var fishSteerForce: float
 @export var fishMaxSpeed: float
 @export var fishAlignment: float
+@export var fishBobberAttraction: float
 @export var fishBoundsRadius: float
 @export var fishAvoidCollisionWeight: float
 @export var fishChaseForce: float
@@ -56,7 +58,8 @@ func _ready() -> void:
 	for i in range(self.maxFishes):
 		var fish := FishInfo.new()
 		fish.flags = EFishStateFlags.Dead
-		fish.node = baseFish.instantiate() as Node3D
+		fish.node = baseFish.instantiate() as BaseFish
+		fish.node.fish_info = fish
 		fish.node.visible = false
 		fish.node.gravity_scale = 0
 		fish.node.add_to_group("fish")
@@ -96,6 +99,25 @@ func nearest_player(position: Vector3) -> Node3D:
 			distance = dist
 			closest_player = player_metadata
 	return closest_player
+
+
+func nearest_attractor(position: Vector3) -> Node3D:
+	var distance : float = INF
+	var closest_attractor : Node3D = null
+	var attractors := get_tree().get_nodes_in_group("FishAttractor")
+	for attractor : Node3D in attractors:
+		var is_active = attractor.get("is_active")
+		if typeof(is_active) != TYPE_BOOL or is_active == false:
+			continue
+		if closest_attractor == null:
+			closest_attractor = attractor
+			continue
+		var dist = position.distance_squared_to(closest_attractor.global_position)
+		if dist < distance:
+			distance = dist
+			closest_attractor = attractor
+	return closest_attractor
+
 
 func _generate_directions(numDirections: int, arrayToFill: Array[Vector3]) -> void:
 	const GOLDEN_RATIO := (1.0 + sqrt(5.0)) / 2.0
@@ -233,13 +255,31 @@ func fish_update(delta: float, fish: FishInfo) -> void:
 		var cohesionForce := _steer_towards(offsetToFlockmatesCentre, fish) * self.fishCoherence
 		var separationForce := _steer_towards(separationOffset, fish) * self.fishSeparation
 
+		var steer_back_into_water_force := Vector3.ZERO
+		#var fish_height : float = fish.node.mesh.get_height()
+		#WaterSystem.s_instance.get_submerged(0, fish.node.global_position.y, fish_height)
+		if not fish.in_water:
+			alignmentForce = Vector3.ZERO
+			cohesionForce = Vector3.ZERO
+			separationForce = Vector3.ZERO
+			steer_back_into_water_force = -Vector3.UP * 2.5
+
+		var attractor = nearest_attractor(fish.node.global_position)
+		var bobberForce : Vector3 = Vector3.ZERO
+		if attractor != null:
+			bobberForce = _steer_towards((attractor.global_position - fish.node.global_position).normalized(), fish) * self.fishBobberAttraction
+
 		DebugDraw3D.draw_line(fish.node.global_position, fish.node.global_position + alignmentForce, Color.YELLOW)
 		DebugDraw3D.draw_line(fish.node.global_position, fish.node.global_position + cohesionForce, Color.CHOCOLATE)
 		DebugDraw3D.draw_line(fish.node.global_position, fish.node.global_position + separationForce, Color.SALMON)
+		DebugDraw3D.draw_line(fish.node.global_position, fish.node.global_position + bobberForce, Color.AQUAMARINE)
+		DebugDraw3D.draw_line(fish.node.global_position, fish.node.global_position + steer_back_into_water_force, Color.RED)
 
 		acceleration += alignmentForce
 		acceleration += cohesionForce
 		acceleration += separationForce
+		acceleration += bobberForce
+		acceleration += steer_back_into_water_force
 
 		# Collision detection
 		if _is_heading_for_collision(fish.node.global_position, -fish.node.global_basis.z):

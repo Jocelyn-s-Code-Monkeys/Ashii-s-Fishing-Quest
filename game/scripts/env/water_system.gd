@@ -48,22 +48,26 @@ func _ready() -> void:
 		cntr += 1
 
 func _on_body_enters_ocean(body: Node3D):
-	print("Entered ", body.name)
+	#print("Entered ", body.name)
 	self.objectsInWater.append(body)
 	object_entered_water.emit(body)
 
 	# Sorry Nef, don't hate me :0
 	if body is Bobber:
 		body.hit_water()
+	if body is BaseFish:
+		body.enter_water()
 
 func _on_body_exits_ocean(body: Node3D):
-	print("Exited")
+	#print("Exited")
 	self.objectsInWater.erase(body)
 	object_exited_water.emit(body)
 
 	# Sorry Nef, don't hate me :0
 	if body is Bobber:
 		body.leave_water()
+	if body is BaseFish:
+		body.exit_water()
 
 func get_water_height_at(_pos: Vector3) -> float:
 	const defaultOcean := 0 # We really just have one in the game, so

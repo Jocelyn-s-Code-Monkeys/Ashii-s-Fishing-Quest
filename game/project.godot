@@ -68,6 +68,7 @@ SensorArea="used for when another object enters or leaves a designated area"
 Bait="used for grubs!! :3c"
 Interactable="You can raycast to this obj and it should have an interactable func on it"
 Player=""
+FishAttractor="objects that attract fishies"
 
 [input]
 

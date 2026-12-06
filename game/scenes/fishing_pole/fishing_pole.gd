@@ -36,7 +36,6 @@ func _ready() -> void:
 	starting_aim_location -= player.player_controller.visuals.global_basis.z * CASTING_SPEED
 	player.player_controller.aim_location.global_position = starting_aim_location
 	hit_location.global_position = starting_aim_location
-	hit_location.visible = true
 
 
 func _process(_delta: float) -> void:
@@ -105,6 +104,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		aiming_timer.start(0.5)
 
 	elif event.is_action_released("cast"):
+		if should_update_aim:
+			reel_in.rpc_id(1, multiplayer.get_unique_id())
+		
 		aiming_timer.stop()
 		_swap_camera_back()
 		_on_player_attempt_cast.rpc_id(1, multiplayer.get_unique_id())
@@ -130,6 +132,8 @@ func _update_aim():
 
 func _swap_to_aiming_camera() -> void:
 	var player := LobbyManager.instance.get_player_from_peer_id(multiplayer.get_unique_id())
+	if player.player_controller.active_camera == null:
+		await player.player_controller.active_camera_changed
 	old_camera = player.player_controller.active_camera
 	player.player_controller.active_camera = player.player_controller.first_person_cam
 	should_update_aim = true
@@ -143,24 +147,30 @@ func _swap_camera_back() -> void:
 
 @rpc("reliable", "any_peer", "call_local")
 func _on_player_attempt_cast(peer_id : int) -> void:
-	var player := LobbyManager.instance.get_player_from_peer_id(peer_id)
-	if bobber_cast:
-		reel_in(player)
+	if reel_in(peer_id):
 		return
-
+	
+	print("casting: bobber_cast ", bobber_cast)
+	var player := LobbyManager.instance.get_player_from_peer_id(peer_id)
 	bobber_cast = true
-	print_rich("[color=yellow][b]Trying to cast bobber!")
-	# fishing_line.show()
-
 	# Yeet that bobber
 	var starting_velocity : Vector3 = _cast_toward_aim_location(player.player_controller.aim_location.global_position)
 	bobber.freeze = false
 	bobber.top_level = true
 	bobber.set_physics_process(true)
 	bobber.linear_velocity = starting_velocity
+	hit_location.visible = false
+	
+	# fishing_line.show()
+	print_rich("[color=yellow][b]Trying to cast bobber!", starting_velocity)
 
 
-func reel_in(player : PlayerMetadata) -> void:
+@rpc("reliable", "any_peer", "call_local")
+func reel_in(peer_id : int) -> bool:
+	print("reeling: bobber_cast ", bobber_cast)
+	if not bobber_cast:
+		return false
+	var player := LobbyManager.instance.get_player_from_peer_id(peer_id)
 	if fish_currently_hooked:
 		## TODO, this needs to be replaced with a fish LUT
 		var its_a_fish_scene = preload("res://scenes/critters/rolly_polly_pollie.tscn")
@@ -170,8 +180,9 @@ func reel_in(player : PlayerMetadata) -> void:
 		ChaosSystem.instance._decrease_chaos()
 
 	bobber_cast = false
-	#hit_location.visible = false
+	hit_location.visible = false
 	bobber.reel_in_bobber(bobber_start_position.global_position)
+	return true
 
 @rpc("reliable", "call_local", "any_peer")
 func remove_from_server_control() -> void:
@@ -235,13 +246,37 @@ func _on_attempt_to_move_aim(new_aim_location : Vector3) -> void:
 			var intercepted_location := bobber.shape_cast.get_collision_point(0)
 			bobber.global_position = intercepted_location
 			hit_location.global_position = intercepted_location
-			var normal = bobber.ray_cast.get_collision_normal()
-			var up_dir: Vector3 = Vector3.UP if abs(normal.y) < 0.99 else Vector3.FORWARD
-			hit_location.global_basis = Basis.looking_at(up_dir, normal)
-			hit_location.scale = Vector3.ONE * 0.25
+			align_to_normal(hit_location, bobber.shape_cast)
 			#print("[intercepted] ", hit_location)
 			break
 		current_location = next_position
 	hit_location.visible = true
 	bobber.transform = original_transform
 	player.player_controller.aim_location.global_position = new_aim_location
+
+
+#thank you godot stack exchange <3
+func align_to_normal(node: Node3D, shapecast: ShapeCast3D) -> void:
+	if not shapecast.is_colliding():
+		return
+
+	# Get the collision normal from the first hit
+	var normal: Vector3 = shapecast.get_collision_normal(0).normalized()
+	
+	# Use the node's current forward (-Z) or right (X) to maintain heading
+	var current_forward: Vector3 = -node.global_transform.basis.z
+	
+	# Handle the edge case where the forward vector is parallel to the wall normal
+	var right: Vector3
+	if abs(normal.dot(current_forward)) > 0.999:
+		# Fallback to the node's current right vector if looking straight at/away from the wall
+		right = node.global_transform.basis.x
+	else:
+		right = current_forward.cross(normal).normalized()
+	
+	# Recalculate an exact perpendicular forward vector
+	var forward: Vector3 = right.cross(normal).normalized()
+	
+	# Construct the new Basis (X = right, Y = up/normal, Z = back) and preserve scale
+	var target_basis := Basis(right, normal, forward).orthonormalized()
+	node.global_transform.basis = target_basis.scaled(node.scale)

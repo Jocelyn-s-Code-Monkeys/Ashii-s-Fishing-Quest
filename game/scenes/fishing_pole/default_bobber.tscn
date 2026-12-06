@@ -13,11 +13,12 @@ height = 0.2
 [sub_resource type="SphereShape3D" id="SphereShape3D_ghk1x"]
 radius = 0.1
 
-[node name="Bobber" type="RigidBody3D" unique_id=627972332 node_paths=PackedStringArray("fish_on_hook_notification", "hooked_on_grace_period", "ray_cast", "shape_cast", "mesh")]
+[node name="Bobber" type="RigidBody3D" unique_id=627972332 node_paths=PackedStringArray("fish_on_hook_notification", "hooked_on_grace_period", "ray_cast", "shape_cast", "mesh") groups=["FishAttractor"]]
 collision_layer = 16
 collision_mask = 9
 lock_rotation = true
 freeze = true
+continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_whajs")
