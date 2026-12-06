@@ -7,6 +7,7 @@ class_name Bobber extends RigidBody3D
 @export var shape_cast : ShapeCast3D
 @export var mesh : MeshInstance3D
 
+var is_active : bool = false
 signal toggle_active(active : bool)
 signal fish_bit_bobber(caught : bool)
 
@@ -15,7 +16,10 @@ func _ready() -> void:
 	body_entered.connect(_bobber_hit)
 	fish_on_hook_notification.visible = false
 	hooked_on_grace_period.timeout.connect(_timeout)
+	toggle_active.connect(_update_active_state)
 
+func _update_active_state(new_state : bool) -> void:
+	is_active = new_state
 
 func hit_water() -> void:
 	_stop_moving_bobber()

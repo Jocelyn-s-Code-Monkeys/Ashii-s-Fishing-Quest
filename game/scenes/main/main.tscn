@@ -92,8 +92,8 @@ metadata/_custom_type_script = "uid://ctqyt4l0fwa3l"
 [node name="FishSystem" type="Node" parent="MANAGERS" unique_id=26131347 node_paths=PackedStringArray("world")]
 script = ExtResource("25_6llfj")
 maxFishes = 500
+maxAliveFishes = null
 baseFish = ExtResource("26_0bhws")
-world = NodePath("../../World/TropicalIsland")
 fishAttackRadius = 2.0
 spawnFrequency = 15.0
 fishSeparation = 2.0
@@ -101,8 +101,14 @@ fishCoherence = 5.0
 fishSteerForce = 5.0
 fishMaxSpeed = 10.0
 fishAlignment = 5.0
+fishBobberAttraction = null
 fishBoundsRadius = 5.0
 fishAvoidCollisionWeight = 10.0
+fishChaseForce = null
+fishDashSpeed = null
+fishDashDuration = null
+fishDashCooldown = null
+world = NodePath("../../World/TropicalIsland")
 metadata/_custom_type_script = "uid://cft17jvxfva7v"
 
 [node name="ChaosSystem" type="Node" parent="MANAGERS" unique_id=1071842316 node_paths=PackedStringArray("current_world", "boss_spawner")]
