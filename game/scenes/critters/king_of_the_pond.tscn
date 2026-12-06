@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dldk7t22vxdo"]
 
+[ext_resource type="Script" uid="uid://cwhbxnq88nrjs" path="res://scenes/critters/base_fish.gd" id="1_gqc3r"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hrfr6"]
 albedo_color = Color(0.7791617, 0.97013384, 0.3559212, 1)
 
@@ -25,9 +27,11 @@ radius = 0.1
 [sub_resource type="BoxShape3D" id="BoxShape3D_gqc3r"]
 size = Vector3(1.9816895, 2.6144104, 3.6168518)
 
-[node name="KingOfThePond" type="RigidBody3D" unique_id=102966079]
+[node name="KingOfThePond" type="RigidBody3D" unique_id=102966079 node_paths=PackedStringArray("collision_shape")]
 collision_layer = 8
 collision_mask = 31
+script = ExtResource("1_gqc3r")
+collision_shape = NodePath("CollisionShape3D")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=820708342]
 
