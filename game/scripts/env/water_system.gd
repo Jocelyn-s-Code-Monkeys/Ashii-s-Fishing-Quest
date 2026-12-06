@@ -48,7 +48,7 @@ func _ready() -> void:
 		cntr += 1
 
 func _on_body_enters_ocean(body: Node3D):
-	print("Entered ", body.name)
+	#print("Entered ", body.name)
 	self.objectsInWater.append(body)
 	object_entered_water.emit(body)
 
@@ -59,7 +59,7 @@ func _on_body_enters_ocean(body: Node3D):
 		body.enter_water()
 
 func _on_body_exits_ocean(body: Node3D):
-	print("Exited")
+	#print("Exited")
 	self.objectsInWater.erase(body)
 	object_exited_water.emit(body)
 
