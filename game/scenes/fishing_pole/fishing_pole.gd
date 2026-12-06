@@ -103,9 +103,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("cast", false):
 		##if we just threw it we should attempt to pull it back in if it is out.
 		aiming_timer.start(0.5)
-		reel_in.rpc_id(1, multiplayer.get_unique_id())
 
 	elif event.is_action_released("cast"):
+		if should_update_aim:
+			reel_in.rpc_id(1, multiplayer.get_unique_id())
+		
 		aiming_timer.stop()
 		_swap_camera_back()
 		_on_player_attempt_cast.rpc_id(1, multiplayer.get_unique_id())
@@ -147,6 +149,7 @@ func _on_player_attempt_cast(peer_id : int) -> void:
 	if reel_in(peer_id):
 		return
 	
+	print("casting: bobber_cast ", bobber_cast)
 	var player := LobbyManager.instance.get_player_from_peer_id(peer_id)
 	bobber_cast = true
 	# Yeet that bobber
@@ -162,6 +165,7 @@ func _on_player_attempt_cast(peer_id : int) -> void:
 
 @rpc("reliable", "any_peer", "call_local")
 func reel_in(peer_id : int) -> bool:
+	print("reeling: bobber_cast ", bobber_cast)
 	if not bobber_cast:
 		return false
 	var player := LobbyManager.instance.get_player_from_peer_id(peer_id)
