@@ -6,3 +6,9 @@
 [node name="3D_arrow_pointer" unique_id=170629679 node_paths=PackedStringArray("animation_player") instance=ExtResource("1_go3b4")]
 script = ExtResource("2_ttqoj")
 animation_player = NodePath("AnimationPlayer")
+
+[node name="Cube" parent="." index="0" unique_id=1123433558]
+transform = Transform3D(0.24578433, 0, -0.9693245, 0, 1, 0, 0.9693245, 0, 0.24578433, 0, 2.1047719, 0)
+
+[node name="Torus" parent="." index="1" unique_id=1238134450]
+transform = Transform3D(2.150997, 0, 0, 0, 1, 0, 0, 0, 2.150997, 0, 0, 0)

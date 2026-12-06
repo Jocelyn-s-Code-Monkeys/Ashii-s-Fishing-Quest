@@ -178,7 +178,7 @@ func reel_in(peer_id : int) -> bool:
 		ChaosSystem.instance._decrease_chaos()
 
 	bobber_cast = false
-	#hit_location.visible = false
+	hit_location.visible = false
 	bobber.reel_in_bobber(bobber_start_position.global_position)
 	return true
 
