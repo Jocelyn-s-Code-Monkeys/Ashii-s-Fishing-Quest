@@ -244,13 +244,37 @@ func _on_attempt_to_move_aim(new_aim_location : Vector3) -> void:
 			var intercepted_location := bobber.shape_cast.get_collision_point(0)
 			bobber.global_position = intercepted_location
 			hit_location.global_position = intercepted_location
-			var normal = bobber.ray_cast.get_collision_normal()
-			var up_dir: Vector3 = Vector3.UP if abs(normal.y) < 0.99 else Vector3.FORWARD
-			hit_location.global_basis = Basis.looking_at(up_dir, normal)
-			hit_location.scale = Vector3.ONE * 0.25
+			align_to_normal(hit_location, bobber.shape_cast)
 			#print("[intercepted] ", hit_location)
 			break
 		current_location = next_position
 	hit_location.visible = true
 	bobber.transform = original_transform
 	player.player_controller.aim_location.global_position = new_aim_location
+
+
+#thank you godot stack exchange <3
+func align_to_normal(node: Node3D, shapecast: ShapeCast3D) -> void:
+	if not shapecast.is_colliding():
+		return
+
+	# Get the collision normal from the first hit
+	var normal: Vector3 = shapecast.get_collision_normal(0).normalized()
+	
+	# Use the node's current forward (-Z) or right (X) to maintain heading
+	var current_forward: Vector3 = -node.global_transform.basis.z
+	
+	# Handle the edge case where the forward vector is parallel to the wall normal
+	var right: Vector3
+	if abs(normal.dot(current_forward)) > 0.999:
+		# Fallback to the node's current right vector if looking straight at/away from the wall
+		right = node.global_transform.basis.x
+	else:
+		right = current_forward.cross(normal).normalized()
+	
+	# Recalculate an exact perpendicular forward vector
+	var forward: Vector3 = right.cross(normal).normalized()
+	
+	# Construct the new Basis (X = right, Y = up/normal, Z = back) and preserve scale
+	var target_basis := Basis(right, normal, forward).orthonormalized()
+	node.global_transform.basis = target_basis.scaled(node.scale)
