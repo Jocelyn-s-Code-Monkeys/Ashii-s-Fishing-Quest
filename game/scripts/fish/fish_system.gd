@@ -180,7 +180,7 @@ func _spawn_fish_at(pos: Vector3, radius: float):
 
 func spawn_fish_subsystem(delta: float):
 	for spawner in self.spawners:
-		if !spawner._initialized:
+		if not spawner._initialized:
 			continue
 
 		spawner.spawnTimer -= delta
@@ -198,7 +198,6 @@ func spawn_fish_subsystem(delta: float):
 			continue
 
 		spawner.spawnTimer = spawner.spawnFrequency
-		DebugDraw3D.draw_sphere(spawner.global_position, spawner.spawnRadius, Color.GREEN)
 		for i in range(fishToSpawn):
 			_spawn_fish_at(spawner.global_position, spawner.spawnRadius)
 
@@ -334,6 +333,9 @@ func _process(delta: float) -> void:
 	spawn_fish_subsystem(delta)
 	var localAvgHeading := Vector3.ZERO
 	self.aliveFishCount = 0
+	for spawner in self.spawners:
+		DebugDraw3D.draw_sphere(spawner.global_position, spawner.spawnRadius, Color.GREEN)
+		
 	for fish in self.fishes:
 		if fish.flags == EFishStateFlags.Dead:
 			continue

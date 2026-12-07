@@ -59,7 +59,7 @@ metadata/_custom_type_script = "uid://cub0o4re6n8kq"
 
 [node name="island0" parent="." unique_id=642752713 instance=ExtResource("2_x0u74")]
 
-[node name="SimpleGrassTextured" parent="island0/Grid" parent_id_path=PackedInt32Array(642752713, 87278912) index="1" unique_id=874324246]
+[node name="SimpleGrassTextured" parent="island0/Grid" parent_id_path=PackedInt32Array(642752713, 23495835) index="1" unique_id=874324246]
 material_override = SubResource("ShaderMaterial_grruw")
 
 [node name="island0_Grid_StaticBody3D#RockerooSmallBaldSnatchedInAMini" parent="." unique_id=807610147 instance=ExtResource("8_j627t")]
@@ -187,7 +187,7 @@ script = ExtResource("14_spawner")
 spawnFrequency = 15.0
 maxFishesPerSpawn = 3
 minFishesPerSpawn = 1
-spawnRadius = 10.0
+spawnRadius = 1.0
 
 [node name="FishSpawner2" type="Node3D" parent="." unique_id=1123456003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4459, -0.52120876, -77.177414)
@@ -195,7 +195,7 @@ script = ExtResource("14_spawner")
 spawnFrequency = 15.0
 maxFishesPerSpawn = 3
 minFishesPerSpawn = 1
-spawnRadius = 10.0
+spawnRadius = 1.0
 
 [node name="FishSpawner3" type="Node3D" parent="." unique_id=1123456004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.315506, -5.88397, -26.014618)
@@ -203,7 +203,7 @@ script = ExtResource("14_spawner")
 spawnFrequency = 15.0
 maxFishesPerSpawn = 3
 minFishesPerSpawn = 1
-spawnRadius = 10.0
+spawnRadius = 1.0
 
 [node name="FishSystem" type="Node" parent="." unique_id=1123456001 node_paths=PackedStringArray("world")]
 script = ExtResource("15_fish")
