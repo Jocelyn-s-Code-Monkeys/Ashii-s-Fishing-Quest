@@ -16,7 +16,7 @@
 [ext_resource type="Script" uid="uid://cs0evbuhj8imr" path="res://scenes/interactable/bug_rock_minigame.gd" id="13_f8da5"]
 [ext_resource type="Script" uid="uid://be71yjcpvrnws" path="res://scripts/env/spawners.gd" id="14_spawner"]
 [ext_resource type="Script" uid="uid://cft17jvxfva7v" path="res://scripts/fish/fish_system.gd" id="15_fish"]
-[ext_resource type="PackedScene" uid="uid://dldk7t22vxdo" path="res://scenes/critters/king_of_the_pond.tscn" id="16_king"]
+[ext_resource type="PackedScene" uid="uid://dldk7t22vxdo" path="res://scenes/critters/fish_shadow.tscn" id="16_king"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_grruw"]
 render_priority = 0
@@ -59,7 +59,7 @@ metadata/_custom_type_script = "uid://cub0o4re6n8kq"
 
 [node name="island0" parent="." unique_id=642752713 instance=ExtResource("2_x0u74")]
 
-[node name="SimpleGrassTextured" parent="island0/Grid" parent_id_path=PackedInt32Array(642752713, 23495835) index="1" unique_id=874324246]
+[node name="SimpleGrassTextured" parent="island0/Grid" parent_id_path=PackedInt32Array(642752713, 345695020) index="1" unique_id=874324246]
 material_override = SubResource("ShaderMaterial_grruw")
 
 [node name="island0_Grid_StaticBody3D#RockerooSmallBaldSnatchedInAMini" parent="." unique_id=807610147 instance=ExtResource("8_j627t")]

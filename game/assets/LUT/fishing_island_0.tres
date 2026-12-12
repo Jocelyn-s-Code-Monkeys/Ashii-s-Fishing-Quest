@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LUTPercentile" format=3 uid="uid://blfhi8euj1w7l"]
+
+[ext_resource type="Script" uid="uid://bo88fiw5ermfy" path="res://assets/LUT/lut_table.gd" id="1_6ocv1"]
+[ext_resource type="PackedScene" uid="uid://dldk7t22vxdo" path="res://scenes/critters/fish_shadow.tscn" id="1_u67lk"]
+[ext_resource type="PackedScene" uid="uid://luaat4kb2ffp" path="res://assets/models/fish/tuna.glb" id="2_6olc3"]
+
+[resource]
+script = ExtResource("1_6ocv1")
+percentage_chance = PackedInt32Array(80, 20)
+objects = Array[Resource]([ExtResource("1_u67lk"), ExtResource("2_6olc3")])
+metadata/_custom_type_script = "uid://bo88fiw5ermfy"

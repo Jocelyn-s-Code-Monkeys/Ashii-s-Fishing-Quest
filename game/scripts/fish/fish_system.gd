@@ -19,7 +19,17 @@ class FishInfo:
 	var in_water : bool = false
 
 
-const FISH_COLL_LAYER := 2
+#layer spawnables
+const GROUND_LAYER := 1 #ground/water
+const PLAYER_LAYER := 2 #is a player
+const INTERACTABLE_LAYER := 3 #will have on interact effect
+const SPAWNABLE_LAYER := 4 #fish and bugs
+const EQUIPMENT_LAYER := 5 #bobber
+
+const FISH_COLL_LAYER := SPAWNABLE_LAYER
+const ALL_LAYERS := 1 << GROUND_LAYER-1 | \
+1 << PLAYER_LAYER-1 | 1 << INTERACTABLE_LAYER-1 | \
+1 << EQUIPMENT_LAYER-1
 
 # Idk if this should be just for the evil fish or for all of them
 
@@ -170,7 +180,7 @@ func _spawn_fish_at(pos: Vector3, radius: float):
 	var fishIdx : int = self.fishesToRecycle.dequeue()
 	var fish := self.fishes[fishIdx]
 	fish.node.collision_layer = FISH_COLL_LAYER
-	fish.node.collision_mask = 1
+	fish.node.collision_mask = ALL_LAYERS
 	fish.node.visible = true
 	# TODO: Randomize around the radius
 	fish.node.global_position = spawnPos
@@ -203,9 +213,9 @@ func spawn_fish_subsystem(delta: float):
 
 
 func _fish_movement(_delta: float, fish: FishInfo):
-	var oceanSurfaceY := WaterSystem.s_instance.get_water_height_at(fish.node.global_position)
-	if fish.node.global_position.y >= oceanSurfaceY + 5.0:
-		fish.targetVel.y = minf(fish.targetVel.y, 0.0)
+	#var oceanSurfaceY := WaterSystem.s_instance.get_water_height_at(fish.node.global_position)
+	#if fish.node.global_position.y >= oceanSurfaceY + 5.0:
+	#	fish.targetVel.y = minf(fish.targetVel.y, 0.0)
 	fish.node.linear_velocity = fish.targetVel
 	# DebugDraw3D.draw_line(fish.node.global_position, fish.node.global_position + fish.node.linear_velocity, Color.LIGHT_BLUE)
 

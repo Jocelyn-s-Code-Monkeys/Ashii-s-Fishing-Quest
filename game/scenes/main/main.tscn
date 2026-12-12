@@ -35,7 +35,7 @@
 [ext_resource type="AudioStream" uid="uid://dxli54sb7xfhj" path="res://audio/music/the_mountain-toy-theme-159128.mp3" id="24_ii537"]
 [ext_resource type="Script" uid="uid://cft17jvxfva7v" path="res://scripts/fish/fish_system.gd" id="25_6llfj"]
 [ext_resource type="AudioStream" uid="uid://daqh7jr2x1ovl" path="res://audio/Voices/Sashimi Kat.wav" id="25_rofvo"]
-[ext_resource type="PackedScene" uid="uid://dldk7t22vxdo" path="res://scenes/critters/king_of_the_pond.tscn" id="26_0bhws"]
+[ext_resource type="PackedScene" uid="uid://dldk7t22vxdo" path="res://scenes/critters/fish_shadow.tscn" id="26_0bhws"]
 [ext_resource type="Script" uid="uid://bulitqh4g88h2" path="res://scenes/main/player_spawner.gd" id="31_ii537"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_irvec"]
@@ -92,7 +92,6 @@ metadata/_custom_type_script = "uid://ctqyt4l0fwa3l"
 [node name="FishSystem" type="Node" parent="MANAGERS" unique_id=26131347 node_paths=PackedStringArray("world")]
 script = ExtResource("25_6llfj")
 maxFishes = 500
-maxAliveFishes = null
 baseFish = ExtResource("26_0bhws")
 world = NodePath("../../World/TropicalIsland")
 fishAttackRadius = 2.0
@@ -102,13 +101,8 @@ fishCoherence = 5.0
 fishSteerForce = 5.0
 fishMaxSpeed = 10.0
 fishAlignment = 5.0
-fishBobberAttraction = null
 fishBoundsRadius = 5.0
 fishAvoidCollisionWeight = 10.0
-fishChaseForce = null
-fishDashSpeed = null
-fishDashDuration = null
-fishDashCooldown = null
 metadata/_custom_type_script = "uid://cft17jvxfva7v"
 
 [node name="ChaosSystem" type="Node" parent="MANAGERS" unique_id=1071842316 node_paths=PackedStringArray("current_world", "boss_spawner")]

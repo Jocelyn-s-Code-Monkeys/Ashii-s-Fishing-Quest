@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dldk7t22vxdo"]
+
+[ext_resource type="Script" uid="uid://cwhbxnq88nrjs" path="res://scenes/critters/base_fish.gd" id="1_frh8n"]
+[ext_resource type="Texture2D" uid="uid://b0b81bbe7kdxs" path="res://scenes/critters/fish_shadow.png" id="2_fn05e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gqc3r"]
+size = Vector3(1.9816895, 0.581337, 1.9694614)
+
+[node name="FishShadow" type="RigidBody3D" unique_id=102966079 node_paths=PackedStringArray("collision_shape")]
+collision_layer = 8
+collision_mask = 31
+continuous_cd = true
+contact_monitor = true
+script = ExtResource("1_frh8n")
+collision_shape = NodePath("CollisionShape3D")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1087444876]
+transform = Transform3D(-3.774895e-08, 0.5, -3.9340248e-10, 0, 2.1855694e-08, 0.009, -0.5, -3.774895e-08, 2.970106e-17, 0, 0, 0)
+texture = ExtResource("2_fn05e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1943135602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06652832, 0.20165634, 1.8701849)
+shape = SubResource("BoxShape3D_gqc3r")
